@@ -1,0 +1,2512 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kıvanç Store — Futbol &amp; Spor Ekipmanları</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      --accent: #16a34a;
+      --accent-hover: #15803d;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+
+    .glass-nav {
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .accent-bg {
+      background-color: var(--accent);
+    }
+
+    .accent-bg:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .accent-text {
+      color: var(--accent);
+    }
+
+    .accent-border {
+      border-color: var(--accent);
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased min-h-screen flex flex-col selection:bg-emerald-500 selection:text-white">
+
+  <!-- 1. SİMÜLE TARAYICI ADRES ÇUBUĞU -->
+  <div class="bg-slate-950 text-slate-300 border-b border-slate-800/90 sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 space-y-2">
+      <div class="flex flex-wrap items-center justify-between gap-2.5">
+        <div class="flex items-center gap-2 shrink-0">
+          <span class="w-2.5 h-2.5 rounded-full bg-rose-500/85"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-amber-400/85"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-500/85"></span>
+          <button id="sim-back-btn" type="button" title="Önceki rota" class="ml-1.5 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-200 transition cursor-pointer">
+            ←
+          </button>
+        </div>
+
+        <form id="sim-address-form" class="flex-1 min-w-[230px] max-w-2xl bg-slate-900 border border-slate-800 focus-within:border-emerald-500/60 rounded-xl px-3 py-1 flex items-center justify-between gap-2 text-xs transition">
+          <div class="flex items-center gap-1.5 flex-1 min-w-0">
+            <span class="text-emerald-400 shrink-0">🔒</span>
+            <span class="text-slate-500 hidden md:inline shrink-0">https://kivancstore.vercel.app</span>
+            <input
+              id="sim-url-input"
+              type="text"
+              value="/"
+              aria-label="Adres çubuğu rotası"
+              class="w-full bg-transparent font-mono font-semibold text-white focus:outline-none min-w-0"
+            />
+          </div>
+          <span id="sim-route-tag" class="text-[11px] font-semibold px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 shrink-0 hidden sm:inline">
+            Ana Sayfa
+          </span>
+          <button type="submit" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[11px] transition cursor-pointer shrink-0">
+            Git
+          </button>
+        </form>
+
+        <div class="flex items-center gap-1 text-[11px] shrink-0 overflow-x-auto max-w-full">
+          <button type="button" data-route="/" class="px-2 py-1 rounded-lg bg-slate-800/90 hover:bg-slate-700 text-slate-200 font-mono transition cursor-pointer">/</button>
+          <button type="button" data-route="/urunler" class="px-2 py-1 rounded-lg bg-slate-800/90 hover:bg-slate-700 text-slate-200 font-mono transition cursor-pointer">/urunler</button>
+          <button type="button" data-route="/medya" class="px-2 py-1 rounded-lg bg-slate-800/90 hover:bg-slate-700 text-slate-200 font-mono transition cursor-pointer">/medya</button>
+          <button type="button" data-route="/ayarlar" class="px-2 py-1 rounded-lg bg-slate-800/90 hover:bg-slate-700 text-slate-200 font-mono transition cursor-pointer">/ayarlar</button>
+          <button type="button" data-route="/admin/giris" class="px-2 py-1 rounded-lg bg-slate-800/90 hover:bg-slate-700 text-slate-200 font-mono transition cursor-pointer">/admin/giris</button>
+          <button type="button" data-route="/admin/panel.html" class="px-2 py-1 rounded-lg bg-slate-800/90 hover:bg-slate-700 text-slate-200 font-mono transition cursor-pointer">/admin/panel.html</button>
+        </div>
+      </div>
+
+      <p class="text-[11px] text-slate-400 leading-snug">
+        <strong class="text-slate-200">Cihaz Bilgisi:</strong> Aynı site URL'sine telefon, tablet veya bilgisayardan giren herkes üst menüyü görür (gizleme veya erişim kısıtı uygulanmadıkça). Admin paneline geçiş şifre korumalıdır.
+      </p>
+    </div>
+  </div>
+
+  <!-- Duyuru Bandı -->
+  <div id="announcement-bar" class="accent-bg text-white text-xs sm:text-sm font-medium py-2 px-4 text-center transition-colors">
+    <div class="max-w-7xl mx-auto flex items-center justify-center gap-2">
+      <span class="inline-block w-2 h-2 rounded-full bg-white/90 animate-pulse"></span>
+      <span id="announcement-text">Yeni Sezon Pro Koleksiyonu Yayında • 1.500 TL Üzeri Ücretsiz Kargo</span>
+    </div>
+  </div>
+
+  <!-- 2. ÜST GEZİNME MENÜSÜ -->
+  <header class="glass-nav bg-white/95 border-b border-slate-200/80 sticky top-[76px] sm:top-[68px] z-30">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-3">
+      <button type="button" data-route="/" class="flex items-center gap-2.5 text-left group cursor-pointer shrink-0">
+        <span class="w-9 h-9 rounded-xl accent-bg text-white font-extrabold flex items-center justify-center shadow-sm text-base">
+          ⚽
+        </span>
+        <div>
+          <div id="header-store-title" class="font-extrabold text-sm sm:text-lg tracking-tight text-slate-900 leading-none">
+            Kıvanç Store
+          </div>
+          <div class="text-[11px] text-slate-500 font-medium mt-0.5 hidden sm:block">
+            Pro Futbol &amp; Medya Platformu
+          </div>
+        </div>
+      </button>
+
+      <nav class="flex items-center gap-1 sm:gap-1.5 text-xs sm:text-sm font-semibold overflow-x-auto">
+        <button type="button" data-route="/" class="px-2.5 sm:px-3 py-2 rounded-xl text-slate-700 hover:bg-slate-100 transition cursor-pointer shrink-0">
+          Ana Sayfa
+        </button>
+        <button type="button" data-route="/urunler" class="px-2.5 sm:px-3 py-2 rounded-xl text-slate-700 hover:bg-slate-100 transition cursor-pointer shrink-0">
+          Ürünler
+        </button>
+        <button type="button" data-route="/medya" class="px-2.5 sm:px-3 py-2 rounded-xl text-slate-700 hover:bg-slate-100 transition cursor-pointer shrink-0">
+          Medya
+        </button>
+        <button type="button" data-route="/ayarlar" class="px-2.5 sm:px-3 py-2 rounded-xl text-slate-700 hover:bg-slate-100 transition cursor-pointer shrink-0">
+          Ayarlar
+        </button>
+
+        <button
+          id="nav-admin-btn"
+          type="button"
+          data-route="/admin/panel.html"
+          class="px-3 py-2 rounded-xl bg-slate-900 text-white hover:bg-slate-800 transition cursor-pointer inline-flex items-center gap-1.5 shrink-0"
+        >
+          <span>Admin</span>
+          <span id="admin-auth-dot" class="w-2 h-2 rounded-full bg-amber-400" title="Şifre Korumalı"></span>
+        </button>
+
+        <button
+          type="button"
+          id="open-inbox-btn"
+          class="relative px-2.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-800 font-bold text-xs transition cursor-pointer inline-flex items-center gap-1.5 shrink-0"
+          title="Bildirim Gelen Kutusu"
+        >
+          <span>✉️</span>
+          <span id="inbox-unread-badge" class="px-1.5 py-0.5 rounded-full bg-rose-600 text-white text-[11px] font-extrabold">0</span>
+        </button>
+
+        <button
+          type="button"
+          id="open-cart-btn"
+          class="px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-900 font-bold transition cursor-pointer inline-flex items-center gap-1.5 shrink-0"
+        >
+          <span>Sepet</span>
+          <span id="cart-badge-count" class="accent-bg text-white text-xs px-2 py-0.5 rounded-full">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 3. VİTRİN, ÜRÜNLER VE MEDYA GÖRÜNÜMÜ (/, /urunler, /medya) -->
+  <main id="storefront-view" class="flex-1">
+    <section id="hero-section" class="max-w-7xl mx-auto px-4 sm:px-6 pt-6 sm:pt-10">
+      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-950 via-slate-900 to-slate-800 text-white p-6 sm:p-10 lg:p-12 shadow-xl border border-slate-800">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 space-y-4">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-white/10 text-emerald-300 border border-white/10">
+              <span>⚡ 2026 Sezon Yeni Nesil Koleksiyon</span>
+              <span>•</span>
+              <span>Anında Sipariş &amp; Mail Bildirimi</span>
+            </span>
+            <h1 id="hero-heading" class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
+              Sahada Fark Yaratan Profesyonel Futbol Ekipmanları
+            </h1>
+            <p class="text-slate-300 text-sm sm:text-base max-w-xl leading-relaxed">
+              Resmi maç formaları, yüksek tutuşlu krampon ve halı saha ayakkabıları, kaleci eldivenleri, antrenman ekipmanları, aksesuarlar ve kulüp medya içeriklerini keşfedin.
+            </p>
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <button type="button" data-route="/urunler" class="accent-bg text-white font-bold px-6 py-3 rounded-xl text-sm shadow-lg transition cursor-pointer">
+                Koleksiyonu Keşfet
+              </button>
+              <button type="button" data-route="/medya" class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/15 text-white font-semibold text-sm border border-white/15 transition cursor-pointer">
+                Filmler &amp; Medya
+              </button>
+              <button type="button" data-route="/ayarlar" class="px-5 py-3 rounded-xl bg-white/5 hover:bg-white/10 text-slate-200 font-semibold text-sm border border-white/10 transition cursor-pointer">
+                Vitrin Ayarları
+              </button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 space-y-4">
+            <div class="bg-white/5 border border-white/10 rounded-3xl p-4 sm:p-5 backdrop-blur-sm space-y-3">
+              <div class="flex items-center justify-between text-xs">
+                <span class="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 font-bold">Haftanın Öne Çıkanı</span>
+                <span id="hero-highlight-category" class="text-slate-400 font-semibold">Ayakkabı</span>
+              </div>
+              <div class="flex items-center gap-4">
+                <img
+                  id="hero-highlight-img"
+                  src="https://images.unsplash.com/photo-1511886929837-354d827aae26?auto=format&fit=crop&w=400&q=80"
+                  alt="Öne çıkan ürün"
+                  class="w-24 h-24 rounded-2xl object-cover shrink-0 border border-white/10"
+                />
+                <div class="min-w-0 flex-1 space-y-1">
+                  <h3 id="hero-highlight-title" class="font-extrabold text-base text-white truncate">Pro Çim Saha Krampon Ayakkabı</h3>
+                  <p class="text-xs text-slate-300 line-clamp-2">Üst düzey tutuş, hafif taban ve maç günü konforu.</p>
+                  <div class="flex items-center justify-between pt-1">
+                    <span id="hero-highlight-price" class="text-base font-extrabold text-emerald-400">2.790 TL</span>
+                    <button type="button" id="hero-highlight-add-btn" class="px-3 py-1.5 rounded-xl accent-bg text-white text-xs font-bold transition cursor-pointer">
+                      + Sepete Ekle
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-3">
+              <div class="bg-white/5 border border-white/10 rounded-2xl p-3.5 text-center">
+                <div class="text-xl font-extrabold text-white" id="kpi-product-count">11</div>
+                <div class="text-[11px] text-slate-400 mt-0.5">Ürün</div>
+              </div>
+              <div class="bg-white/5 border border-white/10 rounded-2xl p-3.5 text-center">
+                <div class="text-xl font-extrabold text-emerald-400" id="kpi-wishlist-count">0</div>
+                <div class="text-[11px] text-slate-400 mt-0.5">Favori</div>
+              </div>
+              <div class="bg-white/5 border border-white/10 rounded-2xl p-3.5 text-center">
+                <div class="text-xl font-extrabold text-amber-300">4.9 ★</div>
+                <div class="text-[11px] text-slate-400 mt-0.5">Puan</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="catalog-section" class="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-12 space-y-6">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/90 shadow-sm">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">Mağaza Kataloğu</h2>
+          <p id="catalog-result-info" class="text-xs sm:text-sm text-slate-500 mt-0.5">11 ürün listeleniyor</p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+          <button
+            type="button"
+            id="toggle-wishlist-filter-btn"
+            class="px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-bold text-slate-700 transition cursor-pointer inline-flex items-center justify-center gap-1.5"
+          >
+            <span>♡</span>
+            <span>Favoriler</span>
+            <span id="wishlist-filter-count" class="px-1.5 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[11px]">0</span>
+          </button>
+
+          <div class="relative min-w-[220px]">
+            <input
+              id="product-search-input"
+              type="text"
+              placeholder="Forma, ayakkabı, ekipman, aksesuar..."
+              class="w-full pl-9 pr-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white text-sm focus:outline-none focus:border-slate-400 transition"
+            />
+            <span class="absolute left-3 top-2.5 text-slate-400 text-xs">🔍</span>
+          </div>
+
+          <select id="product-sort-select" class="px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 text-sm font-medium text-slate-700 focus:outline-none">
+            <option value="featured">Sıralama: Öne Çıkan</option>
+            <option value="price-asc">Fiyat Artan</option>
+            <option value="price-desc">Fiyat Azalan</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Kategori Filtreleri -->
+      <div id="category-tabs" class="flex items-center gap-2 overflow-x-auto pb-1"></div>
+
+      <!-- Ürün Grid Alanı -->
+      <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6"></div>
+    </section>
+
+    <!-- Medya / Filmler Vitrini Bölümü -->
+    <section id="media-section" class="max-w-7xl mx-auto px-4 sm:px-6 py-10 space-y-6 border-t border-slate-200/80">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider accent-text">Kulüp Medya Merkezi</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mt-0.5">Filmler, Özetler &amp; Antrenman Videoları</h2>
+          <p class="text-xs sm:text-sm text-slate-500 mt-1">Admin panelinden eklenen film, belgesel, maç özeti ve video içeriklerini karttan önizleyip izleyebilirsiniz.</p>
+        </div>
+        <button type="button" data-route="/admin/panel.html" class="px-4 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-xs font-bold text-slate-800 transition cursor-pointer self-start sm:self-auto">
+          + Admin'den Film / Video Ekle
+        </button>
+      </div>
+      <div id="media-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+  </main>
+
+  <!-- 4. CANLI VİTRİN AYARLARI GÖRÜNÜMÜ (/ayarlar) -->
+  <section id="store-settings-view" class="hidden flex-1 bg-slate-100 py-8 sm:py-10">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 space-y-6">
+      <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+          <div>
+            <span class="text-xs font-mono font-semibold px-2.5 py-0.5 rounded bg-slate-100 text-slate-600">/ayarlar</span>
+            <h1 class="text-2xl font-extrabold text-slate-900 mt-1">Vitrin ve Görünüm Ayarları</h1>
+            <p class="text-xs sm:text-sm text-slate-500">Mağaza başlığı, duyuru bandı, vurgu rengi, sütun düzeni ve mobil admin görünürlüğünü anında düzenleyin.</p>
+          </div>
+          <button type="button" data-route="/" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition cursor-pointer shrink-0">
+            ← Vitrine Dön
+          </button>
+        </div>
+
+        <form id="quick-store-settings-form" class="space-y-4 text-sm">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Mağaza Adı</label>
+              <input id="quick-cfg-title" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Vurgu Rengi</label>
+              <select id="quick-cfg-accent" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white font-medium">
+                <option value="#16a34a|#15803d">Zümrüt Yeşili</option>
+                <option value="#2563eb|#1d4ed8">Stadyum Mavisi</option>
+                <option value="#e11d48|#be123c">Kırmızı</option>
+                <option value="#d97706|#b45309">Altın Sarısı</option>
+                <option value="#7c3aed|#6d28d9">Mor</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Duyuru Bandı Metni</label>
+            <input id="quick-cfg-announcement" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Masaüstü Grid Sütun Sayısı</label>
+              <select id="quick-cfg-cols" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white font-medium">
+                <option value="2">2 Sütun</option>
+                <option value="3">3 Sütun</option>
+                <option value="4">4 Sütun</option>
+              </select>
+            </div>
+
+            <label class="flex items-center gap-3 p-3.5 rounded-2xl bg-slate-50 border border-slate-200 cursor-pointer mt-4 sm:mt-5">
+              <input id="quick-cfg-hide-mobile-admin" type="checkbox" class="w-4 h-4 rounded accent-emerald-600 cursor-pointer" />
+              <span class="text-xs font-bold text-slate-800">Mobilde Admin Bağlantısını Gizle</span>
+            </label>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-end gap-2.5 pt-2">
+            <button type="button" id="quick-reset-settings-btn" class="px-4 py-2.5 rounded-xl border border-slate-200 text-xs font-bold text-slate-700 hover:bg-slate-50 cursor-pointer">
+              Varsayılana Sıfırla
+            </button>
+            <button type="submit" class="px-6 py-2.5 rounded-xl accent-bg text-white text-xs font-bold shadow-sm cursor-pointer">
+              Değişiklikleri Kaydet
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. ERİŞİM KORUMALI ADMİN GİRİŞ EKRANI (/admin/giris) -->
+  <section id="admin-login-view" class="hidden flex-1 flex items-center justify-center px-4 py-12 bg-slate-100">
+    <div class="w-full max-w-md bg-white rounded-3xl border border-slate-200/90 shadow-xl p-6 sm:p-8 space-y-6">
+      <div class="space-y-2 text-center">
+        <div class="w-12 h-12 rounded-2xl bg-slate-900 text-white flex items-center justify-center mx-auto text-xl shadow-sm">
+          🔐
+        </div>
+        <div class="inline-block text-[11px] font-mono font-semibold px-2.5 py-0.5 rounded bg-slate-100 text-slate-600">
+          /admin/giris
+        </div>
+        <h1 class="text-2xl font-extrabold text-slate-900">Yönetici Girişi</h1>
+        <p class="text-xs sm:text-sm text-slate-500">
+          <code class="font-mono text-slate-700">/admin/panel.html</code> sayfasına erişmek için yönetici şifresini girin.
+        </p>
+      </div>
+
+      <form id="admin-login-form" class="space-y-4">
+        <div>
+          <label for="login-password" class="block text-xs font-bold text-slate-700 mb-1.5">Yönetici Şifresi</label>
+          <input
+            id="login-password"
+            type="password"
+            required
+            autocomplete="current-password"
+            placeholder="Şifrenizi girin"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-slate-400"
+          />
+        </div>
+
+        <p id="login-error-msg" class="hidden text-xs font-semibold text-rose-600 bg-rose-50 border border-rose-200 rounded-xl px-3.5 py-2.5">
+          Girdiğiniz şifre hatalı. Lütfen tekrar deneyin.
+        </p>
+
+        <button type="submit" class="w-full py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm transition cursor-pointer shadow-sm">
+          Admin Paneline Gir
+        </button>
+      </form>
+
+      <div class="flex items-center justify-between pt-1 border-t border-slate-100 text-xs">
+        <button type="button" id="forgot-password-btn" class="font-semibold text-emerald-700 hover:underline cursor-pointer">
+          Şifremi Unuttum / Kurtarma İsteği
+        </button>
+        <button type="button" data-route="/" class="font-semibold text-slate-500 hover:text-slate-900 transition cursor-pointer">
+          ← Ana Sayfa (/)
+        </button>
+      </div>
+
+      <p id="recovery-status-msg" class="hidden text-xs font-medium text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-xl px-3.5 py-2.5"></p>
+
+      <div class="rounded-xl bg-amber-50 border border-amber-200 p-3 text-[11px] text-amber-900 leading-relaxed">
+        <strong>Güvenlik Notu:</strong> Tarayıcı (HTML/JS) tabanlı bu doğrulama yalnızca önizleme amaçlıdır. Gerçek üretim güvenliği için <strong>sunucu tarafı kimlik doğrulama</strong> (session / token) ve HTTPS kullanın.
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. KORUMALI SEKMELİ ADMİN PANELİ (/admin/panel.html) -->
+  <section id="admin-panel-view" class="hidden flex-1 bg-slate-100 py-8 sm:py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-6">
+      <div class="bg-slate-900 text-white rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-lg">
+        <div class="space-y-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-mono px-2.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+              /admin/panel.html
+            </span>
+            <span class="text-xs text-slate-400">Oturum: <strong class="text-slate-200">Aktif Yönetici</strong></span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Kıvanç Store Admin Studio</h1>
+          <p class="text-xs sm:text-sm text-slate-400">
+            5 sekmeli yönetim panelinden ürün, film/video, fotoğraf yükleme, mağaza ayarları ve EmailJS bildirimlerini yönetin.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+          <button type="button" data-route="/" class="px-4 py-2.5 rounded-xl bg-white text-slate-900 hover:bg-slate-100 font-bold text-xs sm:text-sm transition cursor-pointer">
+            ← Ana Siteye Dön (/)
+          </button>
+          <button type="button" id="admin-logout-btn" class="px-4 py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-200 border border-rose-500/30 font-semibold text-xs sm:text-sm transition cursor-pointer">
+            Çıkış Yap
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <aside class="lg:col-span-3 bg-white rounded-3xl border border-slate-200 p-3 shadow-sm space-y-1.5 lg:sticky lg:top-[140px]">
+          <button type="button" data-admin-tab="overview" class="admin-tab-btn w-full flex items-center gap-2.5 px-4 py-3 rounded-2xl text-left text-xs sm:text-sm font-bold transition cursor-pointer bg-slate-900 text-white">
+            <span>📊</span> <span>Genel Bakış</span>
+          </button>
+          <button type="button" data-admin-tab="products" class="admin-tab-btn w-full flex items-center gap-2.5 px-4 py-3 rounded-2xl text-left text-xs sm:text-sm font-bold transition cursor-pointer text-slate-700 hover:bg-slate-100">
+            <span>🛍️</span> <span>Ürün Yönetimi</span>
+          </button>
+          <button type="button" data-admin-tab="media" class="admin-tab-btn w-full flex items-center gap-2.5 px-4 py-3 rounded-2xl text-left text-xs sm:text-sm font-bold transition cursor-pointer text-slate-700 hover:bg-slate-100">
+            <span>🎬</span> <span>Film / Video &amp; Medya Ekle</span>
+          </button>
+          <button type="button" data-admin-tab="settings" class="admin-tab-btn w-full flex items-center gap-2.5 px-4 py-3 rounded-2xl text-left text-xs sm:text-sm font-bold transition cursor-pointer text-slate-700 hover:bg-slate-100">
+            <span>⚙️</span> <span>Mağaza Ayarları</span>
+          </button>
+          <button type="button" data-admin-tab="emailjs" class="admin-tab-btn w-full flex items-center gap-2.5 px-4 py-3 rounded-2xl text-left text-xs sm:text-sm font-bold transition cursor-pointer text-slate-700 hover:bg-slate-100">
+            <span>✉️</span> <span>EmailJS &amp; Bildirimler</span>
+          </button>
+        </aside>
+
+        <div class="lg:col-span-9 space-y-6">
+          <!-- SEKME 1: Genel Bakış -->
+          <div id="admin-tab-overview" class="admin-tab-pane space-y-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+                <div class="text-xs font-semibold text-slate-500">Toplam Ürün</div>
+                <div id="stat-total-products" class="text-2xl font-extrabold text-slate-900 mt-1">11</div>
+                <div class="text-[11px] text-emerald-600 font-medium mt-1">Katalogda yayında</div>
+              </div>
+              <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+                <div class="text-xs font-semibold text-slate-500">Film &amp; Medya</div>
+                <div id="stat-total-media" class="text-2xl font-extrabold text-slate-900 mt-1">3</div>
+                <div class="text-[11px] text-slate-500 mt-1">Yayındaki içerik</div>
+              </div>
+              <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+                <div class="text-xs font-semibold text-slate-500">Toplam Sipariş</div>
+                <div id="stat-total-orders" class="text-2xl font-extrabold text-slate-900 mt-1">0</div>
+                <div class="text-[11px] text-slate-500 mt-1">Sepet: <span id="stat-cart-items">0</span> ürün</div>
+              </div>
+              <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+                <div class="text-xs font-semibold text-slate-500">Toplam Ciro</div>
+                <div id="stat-total-revenue" class="text-2xl font-extrabold accent-text mt-1">0 TL</div>
+                <div class="text-[11px] text-slate-500 mt-1">Bildirim: <span id="stat-email-logs">0</span> log</div>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-3">
+              <h3 class="text-base font-extrabold text-slate-900">Son Siparişler (<span id="admin-orders-count">0</span>)</h3>
+              <div id="admin-orders-list" class="overflow-x-auto text-xs"></div>
+            </div>
+          </div>
+
+          <!-- SEKME 2: Ürün Yönetimi -->
+          <div id="admin-tab-products" class="admin-tab-pane hidden space-y-6">
+            <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-4">
+              <div class="flex items-center justify-between">
+                <h2 id="product-form-title" class="text-lg font-extrabold text-slate-900">Yeni Ürün Ekle</h2>
+                <button type="button" id="cancel-edit-product-btn" class="hidden text-xs font-semibold text-rose-600 hover:underline cursor-pointer">
+                  Düzenlemeyi İptal Et
+                </button>
+              </div>
+
+              <form id="product-crud-form" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-sm">
+                <input type="hidden" id="edit-product-id" />
+
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Ürün Adı *</label>
+                  <input id="prod-name" type="text" required placeholder="Örn: Pro Halı Saha Ayakkabısı" class="w-full px-3.5 py-2 rounded-xl border border-slate-200" />
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Kategori *</label>
+                  <select id="prod-category" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white">
+                    <option value="Forma">Forma</option>
+                    <option value="Ayakkabı">Ayakkabı</option>
+                    <option value="Ekipman">Ekipman</option>
+                    <option value="Aksesuar">Aksesuar</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Fiyat (TL) *</label>
+                  <input id="prod-price" type="number" min="1" required placeholder="1950" class="w-full px-3.5 py-2 rounded-xl border border-slate-200" />
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Stok Adedi *</label>
+                  <input id="prod-stock" type="number" min="0" required placeholder="20" class="w-full px-3.5 py-2 rounded-xl border border-slate-200" />
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Rozet</label>
+                  <input id="prod-badge" type="text" placeholder="Örn: Yeni Sezon" class="w-full px-3.5 py-2 rounded-xl border border-slate-200" />
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Görsel URL</label>
+                  <input id="prod-img" type="url" placeholder="https://... (veya aşağıdan dosya yükle)" class="w-full px-3.5 py-2 rounded-xl border border-slate-200" />
+                </div>
+
+                <div class="sm:col-span-2 grid grid-cols-1 sm:grid-cols-3 gap-3 items-center bg-slate-50 border border-dashed border-slate-300 rounded-2xl p-3">
+                  <div class="sm:col-span-2 space-y-1">
+                    <label class="block text-xs font-bold text-slate-700">Cihazdan Fotoğraf Yükle (Opsiyonel)</label>
+                    <input id="prod-img-file" type="file" accept="image/*" class="w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-slate-900 file:text-white file:font-semibold file:cursor-pointer" />
+                    <p class="text-[11px] text-slate-500">Dosya seçildiğinde URL yerine cihazdan yüklenen fotoğraf kaydedilir.</p>
+                  </div>
+                  <div class="flex justify-end">
+                    <img id="prod-img-preview" src="https://placehold.co/300x200/0f172a/ffffff?text=Onizleme" alt="Ürün Önizleme" class="w-28 h-20 object-cover rounded-xl border border-slate-200 bg-white" />
+                  </div>
+                </div>
+
+                <div class="sm:col-span-2">
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Açıklama</label>
+                  <textarea id="prod-desc" rows="2" placeholder="Ürün detayı..." class="w-full px-3.5 py-2 rounded-xl border border-slate-200"></textarea>
+                </div>
+
+                <div class="sm:col-span-2 flex justify-end">
+                  <button type="submit" id="submit-product-btn" class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm transition cursor-pointer">
+                    Ürünü Kaydet
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-3">
+              <h3 class="text-base font-extrabold text-slate-900">Ürün Listesi (<span id="admin-list-count">0</span>)</h3>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                  <thead>
+                    <tr class="border-b border-slate-200 text-slate-500">
+                      <th class="py-2.5 pr-3">Ürün</th>
+                      <th class="py-2.5 px-2">Kategori</th>
+                      <th class="py-2.5 px-2">Fiyat</th>
+                      <th class="py-2.5 px-2">Stok</th>
+                      <th class="py-2.5 pl-2 text-right">İşlem</th>
+                    </tr>
+                  </thead>
+                  <tbody id="admin-products-tbody" class="divide-y divide-slate-100"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- SEKME 3: Film / Video & Medya Ekle -->
+          <div id="admin-tab-media" class="admin-tab-pane hidden space-y-6">
+            <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-4">
+              <div>
+                <h2 class="text-lg font-extrabold text-slate-900">Yeni Film / Video &amp; Medya Ekle</h2>
+                <p class="text-xs text-slate-500">Eklediğiniz içerikler vitrindeki <strong>Filmler &amp; Medya (/medya)</strong> sayfasında anında yayınlanır.</p>
+              </div>
+
+              <form id="media-crud-form" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-sm">
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Film / Video Başlığı *</label>
+                  <input id="media-title" type="text" required placeholder="Örn: Şampiyonluk Yolu Belgeseli" class="w-full px-3.5 py-2 rounded-xl border border-slate-200" />
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Kategori *</label>
+                  <select id="media-category" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white">
+                    <option value="Belgesel">Belgesel</option>
+                    <option value="Maç Özeti">Maç Özeti</option>
+                    <option value="Antrenman">Antrenman</option>
+                    <option value="Tanıtım Filmi">Tanıtım Filmi</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Video URL / Embed Linki *</label>
+                  <input id="media-video-url" type="url" required placeholder="https://www.youtube.com/watch?v=..." class="w-full px-3.5 py-2 rounded-xl border border-slate-200" />
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Kapak Fotoğrafı URL</label>
+                  <input id="media-thumb-url" type="url" placeholder="https://... (veya aşağıdan dosya yükle)" class="w-full px-3.5 py-2 rounded-xl border border-slate-200" />
+                </div>
+
+                <div class="sm:col-span-2 grid grid-cols-1 sm:grid-cols-3 gap-3 items-center bg-slate-50 border border-dashed border-slate-300 rounded-2xl p-3">
+                  <div class="sm:col-span-2 space-y-1">
+                    <label class="block text-xs font-bold text-slate-700">Cihazdan Kapak Fotoğrafı Yükle (Opsiyonel)</label>
+                    <input id="media-thumb-file" type="file" accept="image/*" class="w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-slate-900 file:text-white file:font-semibold file:cursor-pointer" />
+                    <p class="text-[11px] text-slate-500">Dosya seçildiğinde URL yerine bu görsel kullanılır.</p>
+                  </div>
+                  <div class="flex justify-end">
+                    <img id="media-thumb-preview" src="https://placehold.co/300x200/0f172a/ffffff?text=Kapak" alt="Medya Önizleme" class="w-28 h-20 object-cover rounded-xl border border-slate-200 bg-white" />
+                  </div>
+                </div>
+
+                <div class="sm:col-span-2">
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Açıklama</label>
+                  <textarea id="media-desc" rows="2" placeholder="Film veya video hakkında kısa bilgi..." class="w-full px-3.5 py-2 rounded-xl border border-slate-200"></textarea>
+                </div>
+
+                <div class="sm:col-span-2 flex justify-end">
+                  <button type="submit" class="px-5 py-2.5 rounded-xl accent-bg text-white font-bold text-sm transition cursor-pointer">
+                    + Medyayı Yayınla
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-3">
+              <h3 class="text-base font-extrabold text-slate-900">Yayındaki Filmler &amp; Videolar (<span id="admin-media-count">0</span>)</h3>
+              <div id="admin-media-list" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+            </div>
+          </div>
+
+          <!-- SEKME 4: Mağaza Ayarları -->
+          <div id="admin-tab-settings" class="admin-tab-pane hidden space-y-6">
+            <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-4">
+              <div class="flex items-center justify-between">
+                <h2 class="text-lg font-extrabold text-slate-900">Mağaza, Vitrin &amp; Navigasyon Ayarları</h2>
+                <button type="button" id="reset-settings-btn" class="text-xs font-semibold text-slate-500 hover:text-slate-900 underline cursor-pointer">
+                  Varsayılana Sıfırla
+                </button>
+              </div>
+
+              <form id="site-settings-form" class="space-y-3.5 text-sm">
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Mağaza Başlığı</label>
+                  <input id="cfg-store-title" type="text" class="w-full px-3.5 py-2 rounded-xl border border-slate-200" />
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Hero Ana Başlığı</label>
+                  <input id="cfg-hero-heading" type="text" class="w-full px-3.5 py-2 rounded-xl border border-slate-200" />
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Duyuru Bandı Metni</label>
+                  <input id="cfg-announcement" type="text" class="w-full px-3.5 py-2 rounded-xl border border-slate-200" />
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Vurgu Rengi</label>
+                    <select id="cfg-accent-color" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white font-medium">
+                      <option value="#16a34a|#15803d">Zümrüt Yeşili</option>
+                      <option value="#2563eb|#1d4ed8">Stadyum Mavisi</option>
+                      <option value="#e11d48|#be123c">Kırmızı</option>
+                      <option value="#d97706|#b45309">Altın Sarısı</option>
+                      <option value="#7c3aed|#6d28d9">Mor</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Grid Sütun Sayısı</label>
+                    <select id="cfg-grid-cols" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white font-medium">
+                      <option value="2">2 Sütun</option>
+                      <option value="3">3 Sütun</option>
+                      <option value="4">4 Sütun (Varsayılan)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <label class="flex items-center gap-3 p-3.5 rounded-2xl bg-slate-50 border border-slate-200 cursor-pointer">
+                  <input id="cfg-hide-mobile-admin" type="checkbox" class="w-4 h-4 rounded accent-emerald-600 cursor-pointer" />
+                  <div>
+                    <div class="text-xs font-bold text-slate-800">Mobilde Admin Bağlantısını Gizle</div>
+                    <div class="text-[11px] text-slate-500">Telefon ekranlarında üst menüdeki Admin butonunu gizler; <code class="font-mono">/admin/giris</code> rotası doğrudan erişilebilir kalır.</div>
+                  </div>
+                </label>
+
+                <button type="submit" class="w-full py-2.5 rounded-xl accent-bg text-white font-bold text-sm transition cursor-pointer shadow-sm">
+                  Ayarları Kaydet ve Uygula
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <!-- SEKME 5: EmailJS & Bildirimler -->
+          <div id="admin-tab-emailjs" class="admin-tab-pane hidden space-y-6">
+            <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-4">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <h2 class="text-lg font-extrabold text-slate-900">EmailJS Ayarları &amp; Bağlantı Testi</h2>
+                  <p class="text-xs text-slate-500">
+                    Şablon değişkenleri: <code class="font-mono">{{order_number}}</code>, <code class="font-mono">{{customer_name}}</code>, <code class="font-mono">{{customer_email}}</code>, <code class="font-mono">{{delivery_address}}</code>, <code class="font-mono">{{items_summary}}</code>, <code class="font-mono">{{total_amount}}</code>
+                  </p>
+                </div>
+                <span class="text-[11px] font-mono px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 shrink-0">
+                  @emailjs/browser
+                </span>
+              </div>
+
+              <div class="rounded-xl bg-amber-50 border border-amber-200 p-3 text-xs text-amber-900">
+                <strong>Güvenlik Notu:</strong> Ön yüzde yalnızca <strong>EmailJS Public Key</strong> kullanın; Private Key veya gizli sunucu anahtarlarını asla istemci koduna yazmayın.
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 text-sm">
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Public Key</label>
+                  <input id="ejs-public-key" type="text" placeholder="Örn: pub_xxxxxxxxx" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 font-mono text-xs" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Service ID</label>
+                  <input id="ejs-service-id" type="text" placeholder="Örn: service_xxxxxxx" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 font-mono text-xs" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Template ID</label>
+                  <input id="ejs-template-id" type="text" placeholder="Örn: template_xxxxxxx" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 font-mono text-xs" />
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2.5">
+                <button type="button" id="ejs-save-btn" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs transition cursor-pointer">
+                  Anahtarları Kaydet
+                </button>
+                <button type="button" id="ejs-preview-payload-btn" class="px-4 py-2 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-800 font-bold text-xs transition cursor-pointer">
+                  Payload Önizle
+                </button>
+                <button type="button" id="ejs-send-test-btn" class="px-4 py-2 rounded-xl accent-bg text-white font-bold text-xs transition cursor-pointer">
+                  Test Gönder
+                </button>
+                <span id="ejs-test-status" class="text-xs font-semibold text-slate-600"></span>
+              </div>
+
+              <pre id="ejs-payload-preview" class="bg-slate-950 text-emerald-300 rounded-2xl p-4 text-[11px] font-mono overflow-x-auto leading-relaxed"></pre>
+            </div>
+
+            <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-3">
+              <h3 class="text-base font-extrabold text-slate-900">Gönderilen Bildirim Logları (<span id="admin-logs-count">0</span>)</h3>
+              <div id="admin-email-logs-list" class="space-y-3 text-xs"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. HIZLI İNCELEME MODALI -->
+  <div id="quick-view-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-slate-200 grid grid-cols-1 sm:grid-cols-2">
+      <div class="bg-slate-100 flex items-center justify-center p-4">
+        <img id="qv-img" src="" alt="" class="w-full h-60 sm:h-full object-cover rounded-2xl" />
+      </div>
+      <div class="p-6 flex flex-col justify-between space-y-4">
+        <div class="space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span id="qv-category" class="text-xs font-bold uppercase tracking-wider accent-text"></span>
+            <button type="button" id="close-qv-btn" class="text-slate-400 hover:text-slate-800 text-xl leading-none cursor-pointer">&times;</button>
+          </div>
+          <h3 id="qv-title" class="text-xl font-extrabold text-slate-900"></h3>
+          <p id="qv-desc" class="text-xs sm:text-sm text-slate-600 leading-relaxed"></p>
+          <div class="pt-2 flex items-center justify-between">
+            <span id="qv-price" class="text-2xl font-extrabold text-slate-900"></span>
+            <span id="qv-stock" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700"></span>
+          </div>
+        </div>
+
+        <button type="button" id="qv-add-cart-btn" class="w-full py-3 rounded-xl accent-bg text-white font-bold text-sm transition cursor-pointer">
+          Sepete Ekle
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8. MEDYA İZLEME / ÖNİZLEME MODALI -->
+  <div id="media-player-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl border border-slate-200 flex flex-col">
+      <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
+        <div>
+          <span id="mp-category" class="text-[11px] font-bold uppercase tracking-wider accent-text"></span>
+          <h3 id="mp-title" class="text-lg font-extrabold text-slate-900 leading-tight"></h3>
+        </div>
+        <button type="button" id="close-mp-btn" class="text-slate-400 hover:text-slate-800 text-2xl leading-none cursor-pointer">&times;</button>
+      </div>
+      <div id="mp-embed-container" class="bg-slate-950 aspect-video w-full flex items-center justify-center overflow-hidden"></div>
+      <div class="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-50 border-t border-slate-200">
+        <p id="mp-desc" class="text-xs text-slate-600 flex-1"></p>
+        <a id="mp-external-link" href="#" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition shrink-0 text-center">
+          Yeni Sekmede Aç ↗
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 9. SEPET ÇEKMECESİ & SİPARİŞ FORMU -->
+  <div id="cart-backdrop" class="hidden fixed inset-0 z-50 bg-slate-950/50 backdrop-blur-sm"></div>
+  <aside id="cart-drawer" class="hidden fixed top-0 right-0 h-full w-full max-w-md bg-white z-50 shadow-2xl flex flex-col border-l border-slate-200">
+    <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
+      <h2 class="text-lg font-extrabold text-slate-900">Sepet &amp; Sipariş</h2>
+      <button type="button" id="close-cart-btn" class="text-slate-400 hover:text-slate-800 text-2xl leading-none cursor-pointer">&times;</button>
+    </div>
+
+    <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 space-y-4"></div>
+
+    <form id="checkout-form" class="p-5 border-t border-slate-200 bg-slate-50 space-y-3">
+      <div class="flex items-center justify-between text-sm font-extrabold text-slate-900">
+        <span>Ara Toplam</span>
+        <span id="cart-subtotal-text">0 TL</span>
+      </div>
+
+      <div class="space-y-2 text-xs">
+        <input id="checkout-fullname" type="text" required placeholder="Ad Soyad *" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white" />
+        <input id="checkout-email" type="email" required placeholder="E-posta Adresi *" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white" />
+        <textarea id="checkout-address" rows="2" required placeholder="Teslimat Adresi *" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white"></textarea>
+      </div>
+
+      <div class="flex gap-2 pt-1">
+        <button type="button" id="clear-cart-btn" class="px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 font-semibold text-xs transition cursor-pointer">
+          Temizle
+        </button>
+        <button type="submit" id="complete-order-btn" class="flex-1 py-2.5 rounded-xl accent-bg text-white font-bold text-xs transition cursor-pointer shadow-sm">
+          Siparişi Tamamla
+        </button>
+      </div>
+    </form>
+  </aside>
+
+  <!-- 10. BİLDİRİM GELEN KUTUSU ÇEKMECESİ (INBOX DRAWER) -->
+  <div id="inbox-backdrop" class="hidden fixed inset-0 z-50 bg-slate-950/50 backdrop-blur-sm"></div>
+  <aside id="inbox-drawer" class="hidden fixed top-0 right-0 h-full w-full max-w-lg bg-white z-50 shadow-2xl flex flex-col border-l border-slate-200">
+    <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between gap-3">
+      <div>
+        <h2 class="text-lg font-extrabold text-slate-900">Bildirim Gelen Kutusu</h2>
+        <p class="text-xs text-slate-500">Sipariş, sistem ve kurtarma e-posta kayıtları</p>
+      </div>
+      <div class="flex items-center gap-2">
+        <button type="button" id="mark-all-read-btn" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs cursor-pointer">
+          Tümünü Okundu Yap
+        </button>
+        <button type="button" id="close-inbox-btn" class="text-slate-400 hover:text-slate-800 text-2xl leading-none cursor-pointer">&times;</button>
+      </div>
+    </div>
+
+    <div id="inbox-drawer-body" class="flex-1 overflow-y-auto p-5 space-y-3 text-xs"></div>
+  </aside>
+
+  <!-- 11. SİPARİŞ ONAY MODALI -->
+  <div id="order-confirmation-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 space-y-4">
+      <div class="flex items-center justify-between">
+        <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 font-bold text-xs">✓ Sipariş Oluşturuldu</span>
+        <button type="button" id="close-order-confirm-btn" class="text-slate-400 hover:text-slate-800 text-xl leading-none cursor-pointer">&times;</button>
+      </div>
+      <h3 class="text-xl font-extrabold text-slate-900">Sipariş Onayı</h3>
+      <div id="order-confirmation-details" class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-1.5 text-xs text-slate-700"></div>
+      <div class="flex justify-end gap-2">
+        <button type="button" id="view-notifs-from-confirm-btn" class="px-4 py-2 rounded-xl border border-slate-200 font-semibold text-xs text-slate-700 hover:bg-slate-50 cursor-pointer">
+          Gelen Kutusunu Gör
+        </button>
+        <button type="button" id="ok-order-confirm-btn" class="px-5 py-2 rounded-xl accent-bg text-white font-bold text-xs cursor-pointer">
+          Kapat
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-box" class="hidden fixed bottom-5 right-5 z-50 bg-slate-900 text-white text-xs sm:text-sm font-semibold px-4 py-3 rounded-2xl shadow-xl border border-slate-700"></div>
+
+  <footer class="bg-white border-t border-slate-200 py-6 text-center text-xs text-slate-500">
+    <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+      <span>© 2026 <strong id="footer-store-name" class="text-slate-800">Kıvanç Store</strong> • E-Ticaret &amp; Medya Platformu</span>
+      <span class="font-mono text-slate-400">Rota: <span id="footer-route">/</span></span>
+    </div>
+  </footer>
+
+  <script>
+    const DEMO_ADMIN_PASSWORD = "87654321";
+
+    const DEFAULT_SETTINGS = {
+      storeTitle: "Kıvanç Store",
+      heroHeading: "Sahada Fark Yaratan Profesyonel Futbol Ekipmanları",
+      announcement: "Yeni Sezon Pro Koleksiyonu Yayında • 1.500 TL Üzeri Ücretsiz Kargo",
+      accentHex: "#16a34a",
+      accentHoverHex: "#15803d",
+      gridCols: 4,
+      hideAdminOnMobile: false,
+      emailjsPublicKey: "",
+      emailjsServiceId: "",
+      emailjsTemplateId: ""
+    };
+
+    const DEFAULT_PRODUCTS = [
+      {
+        id: 1,
+        name: "Kıvanç İç Saha Profesyonel Forma",
+        category: "Forma",
+        price: 1350,
+        stock: 28,
+        badge: "Yeni Sezon",
+        img: "https://images.unsplash.com/photo-1577212017184-80cc0da11082?auto=format&fit=crop&w=700&q=80",
+        desc: "Nefes alabilen hafif dokuma kumaş ve ergonomik kalıp ile maç ve antrenman performansı."
+      },
+      {
+        id: 2,
+        name: "Deplasman Taraftar Forması",
+        category: "Forma",
+        price: 1120,
+        stock: 36,
+        badge: "%15 İndirim",
+        img: "https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=700&q=80",
+        desc: "Ter emici teknolojiye sahip günlük ve tribün kullanımına uygun klasik kesim forma."
+      },
+      {
+        id: 3,
+        name: "Antrenman Eşofman & Forma Seti",
+        category: "Forma",
+        price: 1680,
+        stock: 19,
+        badge: "Kombin",
+        img: "https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=700&q=80",
+        desc: "Isınma ve kondisyon antrenmanları için esnek ve dayanıklı üst-alt takım."
+      },
+      {
+        id: 4,
+        name: "Pro Çim Saha Krampon Ayakkabı",
+        category: "Ayakkabı",
+        price: 2790,
+        stock: 15,
+        badge: "Öne Çıkan",
+        img: "https://images.unsplash.com/photo-1511886929837-354d827aae26?auto=format&fit=crop&w=700&q=80",
+        desc: "Doğal çim zeminde yüksek ivmelenme ve hassas top kontrolü sunan hafif krampon."
+      },
+      {
+        id: 5,
+        name: "Halı Saha Turf Spor Ayakkabı",
+        category: "Ayakkabı",
+        price: 2150,
+        stock: 24,
+        badge: "Çok Satan",
+        img: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=80",
+        desc: "Halı saha zemininde darbe emici orta taban ve kaymaz kauçuk dış taban yapısı."
+      },
+      {
+        id: 6,
+        name: "Salon Futbol Ayakkabısı Indoor",
+        category: "Ayakkabı",
+        price: 1890,
+        stock: 17,
+        badge: "Indoor",
+        img: "https://images.unsplash.com/photo-1560769629-975ec94e6a86?auto=format&fit=crop&w=700&q=80",
+        desc: "İz bırakmayan taban yapısı ve yüksek manevra kabiliyeti sunan kapalı saha modeli."
+      },
+      {
+        id: 7,
+        name: "FIFA Kalite Maç Futbol Topu",
+        category: "Ekipman",
+        price: 950,
+        stock: 30,
+        badge: "No: 5",
+        img: "https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=700&q=80",
+        desc: "Dengeli yörünge ve suya dayanıklı dış yüzey ile resmi maç ve idman topu."
+      },
+      {
+        id: 8,
+        name: "Grip-Pro Kaleci Eldiveni",
+        category: "Ekipman",
+        price: 840,
+        stock: 14,
+        badge: "Kaleci",
+        img: "https://images.unsplash.com/photo-1560272564-c83b66b1ad12?auto=format&fit=crop&w=700&q=80",
+        desc: "Güçlü lateks tutuş yüzeyi ve bilek destek bandı ile yüksek refleks koruması."
+      },
+      {
+        id: 9,
+        name: "Karbon Tekmelik & Antrenman Seti",
+        category: "Ekipman",
+        price: 620,
+        stock: 42,
+        badge: "Yeni",
+        img: "https://images.unsplash.com/photo-1552667466-07770ae110d0?auto=format&fit=crop&w=700&q=80",
+        desc: "Darbe emici tekmelik ve dayanıklı saha ekipmanıyla güvenli oyun deneyimi."
+      },
+      {
+        id: 10,
+        name: "Kaptanlık Pazubendi & Koni Seti",
+        category: "Aksesuar",
+        price: 390,
+        stock: 50,
+        badge: "Aksesuar",
+        img: "https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?auto=format&fit=crop&w=700&q=80",
+        desc: "Takım kaptanlığı pazubendi ve slalom antrenman konileriyle pratik saha aksesuarı."
+      },
+      {
+        id: 11,
+        name: "Pro Sporcu Sırt Çantası & Suluk",
+        category: "Aksesuar",
+        price: 780,
+        stock: 25,
+        badge: "Kombo",
+        img: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=700&q=80",
+        desc: "Ayakkabı bölmeli geniş sporcu çantası ve 750 ml BPA içermeyen maç matarası."
+      }
+    ];
+
+    const DEFAULT_MEDIA = [
+      {
+        id: 1,
+        title: "2026 Sezon Tanıtım Filmi",
+        category: "Tanıtım Filmi",
+        videoUrl: "https://www.youtube.com/watch?v=aqz-KE-bpKQ",
+        thumb: "https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=800&q=80",
+        desc: "Yeni sezon formaları ve profesyonel krampon koleksiyonumuzun saha içi çekimleri."
+      },
+      {
+        id: 2,
+        title: "Maç Öncesi Isınma & Çeviklik",
+        category: "Antrenman",
+        videoUrl: "https://www.youtube.com/watch?v=aqz-KE-bpKQ",
+        thumb: "https://images.unsplash.com/photo-1511886929837-354d827aae26?auto=format&fit=crop&w=800&q=80",
+        desc: "Hızlı ayak hareketleri ve top kontrolü için 10 dakikalık temel ısınma rutini."
+      },
+      {
+        id: 3,
+        title: "Derbi Gecesi Stadyum Atmosferi",
+        category: "Maç Özeti",
+        videoUrl: "https://www.youtube.com/watch?v=aqz-KE-bpKQ",
+        thumb: "https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=800&q=80",
+        desc: "Tribün coşkusu, son dakika golleri ve maç sonu özel röportaj kesitleri."
+      }
+    ];
+
+    let state = {
+      route: "/",
+      previousRoute: "/",
+      isAdminAuthenticated: false,
+      activeAdminTab: "overview",
+      selectedCategory: "Tümü",
+      onlyFavorites: false,
+      searchQuery: "",
+      sortBy: "featured",
+      settings: { ...DEFAULT_SETTINGS },
+      products: DEFAULT_PRODUCTS.map((p) => ({ ...p })),
+      media: DEFAULT_MEDIA.map((m) => ({ ...m })),
+      wishlist: [],
+      cart: [],
+      orders: [],
+      emailLogs: []
+    };
+
+    let activeQuickViewId = null;
+    let uploadedProductImageDataUrl = "";
+    let uploadedMediaThumbDataUrl = "";
+
+    function formatTL(amount) {
+      return `${Number(amount || 0).toLocaleString("tr-TR")} TL`;
+    }
+
+    function saveLocalState() {
+      try {
+        localStorage.setItem("kivanc_store_products_v4", JSON.stringify(state.products));
+        localStorage.setItem("kivanc_store_media_v4", JSON.stringify(state.media));
+        localStorage.setItem("kivanc_store_settings_v4", JSON.stringify(state.settings));
+        localStorage.setItem("kivanc_store_orders_v4", JSON.stringify(state.orders));
+        localStorage.setItem("kivanc_store_email_logs_v4", JSON.stringify(state.emailLogs));
+        localStorage.setItem("kivanc_store_wishlist_v4", JSON.stringify(state.wishlist));
+      } catch {}
+    }
+
+    function loadLocalState() {
+      try {
+        const sp = localStorage.getItem("kivanc_store_products_v4");
+        if (sp) state.products = JSON.parse(sp);
+        const sm = localStorage.getItem("kivanc_store_media_v4");
+        if (sm) state.media = JSON.parse(sm);
+        const ss = localStorage.getItem("kivanc_store_settings_v4");
+        if (ss) state.settings = { ...DEFAULT_SETTINGS, ...JSON.parse(ss) };
+        const so = localStorage.getItem("kivanc_store_orders_v4");
+        if (so) state.orders = JSON.parse(so);
+        const se = localStorage.getItem("kivanc_store_email_logs_v4");
+        if (se) state.emailLogs = JSON.parse(se);
+        const sw = localStorage.getItem("kivanc_store_wishlist_v4");
+        if (sw) state.wishlist = JSON.parse(sw);
+      } catch {}
+    }
+
+    function toEmbedUrl(url) {
+      if (!url) return "";
+      try {
+        const parsed = new URL(url);
+        if (parsed.hostname.includes("youtube.com") && parsed.searchParams.get("v")) {
+          return `https://www.youtube.com/embed/${parsed.searchParams.get("v")}`;
+        }
+        if (parsed.hostname === "youtu.be") {
+          const id = parsed.pathname.replace("/", "");
+          if (id) return `https://www.youtube.com/embed/${id}`;
+        }
+      } catch {}
+      return url;
+    }
+
+    function openMediaPlayer(id) {
+      const m = state.media.find((item) => item.id === id);
+      if (!m) return;
+
+      document.getElementById("mp-category").textContent = m.category;
+      document.getElementById("mp-title").textContent = m.title;
+      document.getElementById("mp-desc").textContent = m.desc || "Kıvanç Store medya içeriği.";
+      document.getElementById("mp-external-link").href = m.videoUrl;
+
+      const embedContainer = document.getElementById("mp-embed-container");
+      const embedUrl = toEmbedUrl(m.videoUrl);
+      if (embedUrl.includes("youtube.com/embed/") || embedUrl.endsWith(".mp4")) {
+        if (embedUrl.endsWith(".mp4")) {
+          embedContainer.innerHTML = `<video src="${embedUrl}" controls autoplay class="w-full h-full object-contain"></video>`;
+        } else {
+          embedContainer.innerHTML = `<iframe src="${embedUrl}" title="${m.title}" class="w-full h-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+        }
+      } else {
+        embedContainer.innerHTML = `<img src="${m.thumb || 'https://placehold.co/800x450/0f172a/ffffff?text=Video'}" alt="${m.title}" class="w-full h-full object-cover opacity-80" />`;
+      }
+
+      document.getElementById("media-player-modal").classList.remove("hidden");
+    }
+
+    function closeMediaPlayer() {
+      document.getElementById("mp-embed-container").innerHTML = "";
+      document.getElementById("media-player-modal").classList.add("hidden");
+    }
+
+    function setAdminTab(tabName) {
+      state.activeAdminTab = tabName;
+      document.querySelectorAll(".admin-tab-pane").forEach((pane) => pane.classList.add("hidden"));
+      document.getElementById(`admin-tab-${tabName}`)?.classList.remove("hidden");
+
+      document.querySelectorAll(".admin-tab-btn").forEach((btn) => {
+        const isActive = btn.dataset.adminTab === tabName;
+        btn.className = isActive
+          ? "admin-tab-btn w-full flex items-center gap-2.5 px-4 py-3 rounded-2xl text-left text-xs sm:text-sm font-bold transition cursor-pointer bg-slate-900 text-white"
+          : "admin-tab-btn w-full flex items-center gap-2.5 px-4 py-3 rounded-2xl text-left text-xs sm:text-sm font-bold transition cursor-pointer text-slate-700 hover:bg-slate-100";
+      });
+    }
+
+    function renderHeroHighlight() {
+      const featured = state.products[3] || state.products[0];
+      if (!featured) return;
+      document.getElementById("hero-highlight-category").textContent = featured.category;
+      document.getElementById("hero-highlight-img").src =
+        featured.img || "https://placehold.co/400x400/0f172a/ffffff?text=Kivanc+Store";
+      document.getElementById("hero-highlight-title").textContent = featured.name;
+      document.getElementById("hero-highlight-price").textContent = formatTL(featured.price);
+
+      const btn = document.getElementById("hero-highlight-add-btn");
+      btn.onclick = () => addToCart(featured.id);
+    }
+
+    function toggleWishlist(id) {
+      const idx = state.wishlist.indexOf(id);
+      if (idx === -1) {
+        state.wishlist.push(id);
+        showToast("Favorilere eklendi.");
+      } else {
+        state.wishlist.splice(idx, 1);
+        showToast("Favorilerden çıkarıldı.");
+      }
+      saveLocalState();
+      updateWishlistBadges();
+      renderProducts();
+    }
+
+    function updateWishlistBadges() {
+      const count = state.wishlist.length;
+      const kpiEl = document.getElementById("kpi-wishlist-count");
+      const filterCountEl = document.getElementById("wishlist-filter-count");
+      if (kpiEl) kpiEl.textContent = count;
+      if (filterCountEl) filterCountEl.textContent = count;
+
+      const btn = document.getElementById("toggle-wishlist-filter-btn");
+      if (btn) {
+        btn.className = state.onlyFavorites
+          ? "px-3.5 py-2 rounded-xl border border-rose-300 bg-rose-50 text-xs font-bold text-rose-700 transition cursor-pointer inline-flex items-center justify-center gap-1.5"
+          : "px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-bold text-slate-700 transition cursor-pointer inline-flex items-center justify-center gap-1.5";
+      }
+    }
+
+    function renderMediaGrid() {
+      const grid = document.getElementById("media-grid");
+      if (!grid) return;
+
+      if (state.media.length === 0) {
+        grid.innerHTML = `<div class="col-span-full bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-500">Henüz film veya video eklenmedi.</div>`;
+        return;
+      }
+
+      grid.innerHTML = state.media
+        .map(
+          (m) => `
+          <article class="bg-white rounded-3xl border border-slate-200/80 shadow-sm hover:shadow-lg overflow-hidden flex flex-col justify-between transition">
+            <div>
+              <div class="relative h-48 bg-slate-900 overflow-hidden group cursor-pointer" onclick="openMediaPlayer(${m.id})">
+                <img
+                  src="${m.thumb || 'https://placehold.co/600x400/0f172a/ffffff?text=Film+%2F+Video'}"
+                  alt="${m.title}"
+                  onerror="this.src='https://placehold.co/600x400/0f172a/ffffff?text=Film+%2F+Video'"
+                  class="w-full h-full object-cover opacity-90 group-hover:scale-105 transition duration-300"
+                />
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-900/85 text-white">${m.category}</span>
+                <div class="absolute inset-0 flex items-center justify-center bg-slate-950/25 hover:bg-slate-950/40 transition">
+                  <span class="w-12 h-12 rounded-full accent-bg text-white flex items-center justify-center text-lg shadow-lg">▶</span>
+                </div>
+              </div>
+              <div class="p-5 space-y-1.5">
+                <h3 class="font-extrabold text-slate-900 text-base">${m.title}</h3>
+                <p class="text-xs text-slate-500 line-clamp-2">${m.desc || "Kıvanç Store medya içeriği."}</p>
+              </div>
+            </div>
+            <div class="px-5 pb-5 pt-2 border-t border-slate-100">
+              <button type="button" onclick="openMediaPlayer(${m.id})" class="w-full inline-flex items-center justify-center gap-2 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition cursor-pointer">
+                <span>▶</span> <span>Videoyu / Filmi İzle</span>
+              </button>
+            </div>
+          </article>
+        `
+        )
+        .join("");
+    }
+
+    function renderAdminMediaList() {
+      const container = document.getElementById("admin-media-list");
+      const countEl = document.getElementById("admin-media-count");
+      if (!container || !countEl) return;
+      countEl.textContent = state.media.length;
+
+      if (state.media.length === 0) {
+        container.innerHTML = `<p class="text-xs text-slate-500">Henüz medya eklenmedi.</p>`;
+        return;
+      }
+
+      container.innerHTML = state.media
+        .map(
+          (m) => `
+          <div class="flex items-center gap-3 p-3 rounded-2xl bg-slate-50 border border-slate-200/80">
+            <img src="${m.thumb || 'https://placehold.co/200x140/0f172a/ffffff?text=Video'}" alt="${m.title}" class="w-20 h-14 object-cover rounded-xl shrink-0" />
+            <div class="min-w-0 flex-1">
+              <div class="text-xs font-bold text-slate-900 truncate">${m.title}</div>
+              <div class="text-[11px] text-slate-500">${m.category}</div>
+            </div>
+            <button type="button" onclick="deleteMedia(${m.id})" class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-semibold text-xs cursor-pointer shrink-0">
+              Sil
+            </button>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    function deleteMedia(id) {
+      state.media = state.media.filter((m) => m.id !== id);
+      saveLocalState();
+      renderAdminMediaList();
+      renderMediaGrid();
+      renderAdminStats();
+      showToast("Medya içeriği silindi.");
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById("toast-box");
+      box.textContent = msg;
+      box.classList.remove("hidden");
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => {
+        box.classList.add("hidden");
+      }, 2600);
+    }
+
+    function applySiteSettings() {
+      const s = state.settings;
+      document.documentElement.style.setProperty("--accent", s.accentHex);
+      document.documentElement.style.setProperty("--accent-hover", s.accentHoverHex);
+
+      document.getElementById("header-store-title").textContent = s.storeTitle;
+      document.getElementById("footer-store-name").textContent = s.storeTitle;
+      document.getElementById("hero-heading").textContent = s.heroHeading;
+      document.getElementById("announcement-text").textContent = s.announcement;
+      document.title = `${s.storeTitle} — Futbol & Spor Ekipmanları`;
+
+      document.getElementById("admin-auth-dot").className = state.isAdminAuthenticated
+        ? "w-2 h-2 rounded-full bg-emerald-400"
+        : "w-2 h-2 rounded-full bg-amber-400";
+
+      const adminNavBtn = document.getElementById("nav-admin-btn");
+      if (adminNavBtn) {
+        adminNavBtn.className = s.hideAdminOnMobile
+          ? "hidden sm:inline-flex px-3 py-2 rounded-xl bg-slate-900 text-white hover:bg-slate-800 transition cursor-pointer items-center gap-1.5 shrink-0"
+          : "inline-flex px-3 py-2 rounded-xl bg-slate-900 text-white hover:bg-slate-800 transition cursor-pointer items-center gap-1.5 shrink-0";
+      }
+    }
+
+    function syncAllSettingsForms() {
+      const s = state.settings;
+      const accentVal = `${s.accentHex}|${s.accentHoverHex}`;
+
+      document.getElementById("cfg-store-title").value = s.storeTitle;
+      document.getElementById("cfg-hero-heading").value = s.heroHeading;
+      document.getElementById("cfg-announcement").value = s.announcement;
+      document.getElementById("cfg-accent-color").value = accentVal;
+      document.getElementById("cfg-grid-cols").value = String(s.gridCols || 4);
+      document.getElementById("cfg-hide-mobile-admin").checked = Boolean(s.hideAdminOnMobile);
+
+      document.getElementById("quick-cfg-title").value = s.storeTitle;
+      document.getElementById("quick-cfg-announcement").value = s.announcement;
+      document.getElementById("quick-cfg-accent").value = accentVal;
+      document.getElementById("quick-cfg-cols").value = String(s.gridCols || 4);
+      document.getElementById("quick-cfg-hide-mobile-admin").checked = Boolean(s.hideAdminOnMobile);
+
+      document.getElementById("ejs-public-key").value = s.emailjsPublicKey || "";
+      document.getElementById("ejs-service-id").value = s.emailjsServiceId || "";
+      document.getElementById("ejs-template-id").value = s.emailjsTemplateId || "";
+
+      renderAdminOrdersAndLogs();
+      updateEmailJsPayloadPreview();
+    }
+
+    function navigate(targetRoute) {
+      let clean = (targetRoute || "/").trim();
+      if (!clean.startsWith("/")) clean = `/${clean}`;
+
+      if (clean === "/ayarlar") {
+        state.previousRoute = state.route;
+        state.route = "/ayarlar";
+      } else if (clean === "/admin" || clean === "/admin/") {
+        state.previousRoute = state.route;
+        state.route = state.isAdminAuthenticated ? "/admin/panel.html" : "/admin/giris";
+      } else if (clean === "/admin/panel.html" && !state.isAdminAuthenticated) {
+        state.previousRoute = state.route;
+        state.route = "/admin/giris";
+      } else if (["/", "/urunler", "/medya", "/ayarlar", "/admin/giris", "/admin/panel.html"].includes(clean)) {
+        if (clean !== state.route) {
+          state.previousRoute = state.route;
+          state.route = clean;
+        }
+      } else {
+        showToast(`Bilinmeyen rota (${clean}) -> / yönlendirildi.`);
+        state.previousRoute = state.route;
+        state.route = "/";
+      }
+
+      try {
+        window.location.hash = `#${state.route}`;
+      } catch {}
+
+      renderRouteView();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderRouteView() {
+      const storefrontEl = document.getElementById("storefront-view");
+      const settingsViewEl = document.getElementById("store-settings-view");
+      const loginEl = document.getElementById("admin-login-view");
+      const panelEl = document.getElementById("admin-panel-view");
+
+      const heroEl = document.getElementById("hero-section");
+      const catalogEl = document.getElementById("catalog-section");
+      const mediaEl = document.getElementById("media-section");
+
+      const urlInputEl = document.getElementById("sim-url-input");
+      const routeTagEl = document.getElementById("sim-route-tag");
+      const footerRouteEl = document.getElementById("footer-route");
+
+      storefrontEl.classList.add("hidden");
+      settingsViewEl.classList.add("hidden");
+      loginEl.classList.add("hidden");
+      panelEl.classList.add("hidden");
+
+      if (urlInputEl) urlInputEl.value = state.route;
+      footerRouteEl.textContent = state.route;
+
+      if (state.route === "/" || state.route === "/urunler" || state.route === "/medya") {
+        storefrontEl.classList.remove("hidden");
+        if (state.route === "/") {
+          heroEl.classList.remove("hidden");
+          catalogEl.classList.remove("hidden");
+          mediaEl.classList.remove("hidden");
+          routeTagEl.textContent = "Ana Sayfa";
+          routeTagEl.className = "hidden sm:inline text-[11px] font-semibold px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 shrink-0";
+        } else if (state.route === "/urunler") {
+          heroEl.classList.add("hidden");
+          catalogEl.classList.remove("hidden");
+          mediaEl.classList.add("hidden");
+          routeTagEl.textContent = "Ürünler";
+          routeTagEl.className = "hidden sm:inline text-[11px] font-semibold px-2 py-0.5 rounded bg-sky-500/15 text-sky-300 shrink-0";
+        } else {
+          heroEl.classList.add("hidden");
+          catalogEl.classList.add("hidden");
+          mediaEl.classList.remove("hidden");
+          routeTagEl.textContent = "Medya";
+          routeTagEl.className = "hidden sm:inline text-[11px] font-semibold px-2 py-0.5 rounded bg-indigo-500/15 text-indigo-300 shrink-0";
+        }
+        renderHeroHighlight();
+        renderCategories();
+        renderProducts();
+        renderMediaGrid();
+      } else if (state.route === "/ayarlar") {
+        settingsViewEl.classList.remove("hidden");
+        routeTagEl.textContent = "Ayarlar";
+        routeTagEl.className = "hidden sm:inline text-[11px] font-semibold px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-300 shrink-0";
+        syncAllSettingsForms();
+      } else if (state.route === "/admin/giris") {
+        loginEl.classList.remove("hidden");
+        routeTagEl.textContent = "Admin Giriş";
+        routeTagEl.className = "hidden sm:inline text-[11px] font-semibold px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 shrink-0";
+      } else if (state.route === "/admin/panel.html") {
+        panelEl.classList.remove("hidden");
+        routeTagEl.textContent = "Admin Paneli";
+        routeTagEl.className = "hidden sm:inline text-[11px] font-semibold px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 shrink-0";
+        syncAllSettingsForms();
+        renderAdminStats();
+        renderAdminProductsTable();
+        renderAdminMediaList();
+        setAdminTab(state.activeAdminTab || "overview");
+      }
+    }
+
+    function renderCategories() {
+      const categories = ["Tümü", "Forma", "Ayakkabı", "Ekipman", "Aksesuar"];
+      const tabsContainer = document.getElementById("category-tabs");
+
+      tabsContainer.innerHTML = categories
+        .map((cat) => {
+          const active = state.selectedCategory === cat;
+          const cls = active
+            ? "accent-bg text-white shadow-sm"
+            : "bg-white text-slate-700 hover:bg-slate-100 border border-slate-200";
+          return `<button type="button" data-cat="${cat}" class="cat-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition cursor-pointer shrink-0 ${cls}">${cat}</button>`;
+        })
+        .join("");
+
+      tabsContainer.querySelectorAll(".cat-tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.selectedCategory = btn.dataset.cat;
+          renderCategories();
+          renderProducts();
+        });
+      });
+    }
+
+    function getFilteredProducts() {
+      const q = state.searchQuery.trim().toLowerCase();
+      let list = state.products.filter((p) => {
+        const matchCat = state.selectedCategory === "Tümü" || p.category === state.selectedCategory;
+        const matchFav = !state.onlyFavorites || state.wishlist.includes(p.id);
+        const matchSearch =
+          !q ||
+          p.name.toLowerCase().includes(q) ||
+          p.category.toLowerCase().includes(q) ||
+          (p.desc || "").toLowerCase().includes(q);
+        return matchCat && matchFav && matchSearch;
+      });
+
+      if (state.sortBy === "price-asc") {
+        list = [...list].sort((a, b) => a.price - b.price);
+      } else if (state.sortBy === "price-desc") {
+        list = [...list].sort((a, b) => b.price - a.price);
+      }
+      return list;
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById("products-grid");
+      const info = document.getElementById("catalog-result-info");
+      const kpiCount = document.getElementById("kpi-product-count");
+      const list = getFilteredProducts();
+
+      const cols = Number(state.settings.gridCols) || 4;
+      const lgColClass = cols === 2 ? "lg:grid-cols-2" : cols === 3 ? "lg:grid-cols-3" : "lg:grid-cols-4";
+      grid.className = `grid grid-cols-1 sm:grid-cols-2 ${lgColClass} gap-5 sm:gap-6`;
+
+      kpiCount.textContent = `${state.products.length}`;
+      info.textContent = `${list.length} ürün gösteriliyor (toplam ${state.products.length} ürün)`;
+
+      if (list.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-white rounded-2xl border border-slate-200 p-10 text-center space-y-1">
+            <p class="font-bold text-slate-800">Aradığınız kriterde ürün bulunamadı</p>
+            <p class="text-xs text-slate-500">Favori filtresini, kategoriyi veya arama kelimesini değiştirebilirsiniz.</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = list
+        .map((p) => {
+          const outOfStock = p.stock <= 0;
+          const isFav = state.wishlist.includes(p.id);
+          const stockBadge = outOfStock
+            ? `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700">Stok Yok</span>`
+            : `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">Stok: ${p.stock}</span>`;
+
+          return `
+            <article class="bg-white rounded-3xl border border-slate-200/80 shadow-sm hover:shadow-lg overflow-hidden flex flex-col justify-between transition duration-200">
+              <div>
+                <div class="relative h-48 bg-slate-100 overflow-hidden">
+                  <img
+                    src="${p.img || 'https://placehold.co/600x400/0f172a/ffffff?text=Kivanc+Store'}"
+                    alt="${p.name}"
+                    onerror="this.src='https://placehold.co/600x400/0f172a/ffffff?text=Kivanc+Store'"
+                    class="w-full h-full object-cover"
+                  />
+                  ${
+                    p.badge
+                      ? `<span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-900/85 text-white">${p.badge}</span>`
+                      : ""
+                  }
+                  <button
+                    type="button"
+                    onclick="toggleWishlist(${p.id})"
+                    aria-label="Favoriye ekle"
+                    class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/95 hover:bg-white shadow flex items-center justify-center text-sm transition cursor-pointer ${
+                      isFav ? "text-rose-600" : "text-slate-400 hover:text-rose-500"
+                    }"
+                  >
+                    ${isFav ? "♥" : "♡"}
+                  </button>
+                </div>
+
+                <div class="p-4 sm:p-5 space-y-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-[11px] font-bold uppercase tracking-wider accent-text">${p.category}</span>
+                    ${stockBadge}
+                  </div>
+                  <h3 class="font-bold text-slate-900 text-sm sm:text-base leading-snug">${p.name}</h3>
+                  <p class="text-xs text-slate-500 line-clamp-2 leading-relaxed">${p.desc || "Profesyonel futbol ve spor ekipmanı."}</p>
+                </div>
+              </div>
+
+              <div class="px-4 sm:px-5 pb-4 sm:pb-5 pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
+                <span class="text-base sm:text-lg font-extrabold text-slate-900">${formatTL(p.price)}</span>
+                <div class="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    onclick="openQuickView(${p.id})"
+                    class="px-2.5 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-semibold text-slate-700 transition cursor-pointer"
+                  >
+                    Hızlı İncele
+                  </button>
+                  <button
+                    type="button"
+                    ${outOfStock ? "disabled" : ""}
+                    onclick="addToCart(${p.id})"
+                    class="px-3 py-2 rounded-xl text-xs font-bold text-white transition cursor-pointer ${
+                      outOfStock ? "bg-slate-300 cursor-not-allowed" : "accent-bg shadow-sm"
+                    }"
+                  >
+                    + Sepet
+                  </button>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    function openQuickView(id) {
+      const product = state.products.find((p) => p.id === id);
+      if (!product) return;
+      activeQuickViewId = id;
+
+      document.getElementById("qv-img").src =
+        product.img || "https://placehold.co/600x400/0f172a/ffffff?text=Kivanc+Store";
+      document.getElementById("qv-img").alt = product.name;
+      document.getElementById("qv-category").textContent = product.category;
+      document.getElementById("qv-title").textContent = product.name;
+      document.getElementById("qv-desc").textContent = product.desc || "Kaliteli spor ekipmanı.";
+      document.getElementById("qv-price").textContent = formatTL(product.price);
+      document.getElementById("qv-stock").textContent =
+        product.stock > 0 ? `Stokta ${product.stock} adet` : "Stokta yok";
+
+      const addBtn = document.getElementById("qv-add-cart-btn");
+      addBtn.disabled = product.stock <= 0;
+      addBtn.textContent = product.stock > 0 ? "Sepete Ekle" : "Stok Tükendi";
+
+      document.getElementById("quick-view-modal").classList.remove("hidden");
+    }
+
+    function closeQuickView() {
+      document.getElementById("quick-view-modal").classList.add("hidden");
+      activeQuickViewId = null;
+    }
+
+    function addToCart(id) {
+      const product = state.products.find((p) => p.id === id);
+      if (!product || product.stock <= 0) {
+        showToast("Bu ürün stokta bulunmuyor.");
+        return;
+      }
+
+      const existing = state.cart.find((item) => item.id === id);
+      const currentQty = existing ? existing.qty : 0;
+      if (currentQty >= product.stock) {
+        showToast(`En fazla ${product.stock} adet ekleyebilirsiniz.`);
+        return;
+      }
+
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        state.cart.push({ id: product.id, name: product.name, price: product.price, qty: 1 });
+      }
+
+      renderCart();
+      renderAdminStats();
+      showToast(`${product.name} sepete eklendi.`);
+    }
+
+    function updateCartQty(id, delta) {
+      const idx = state.cart.findIndex((i) => i.id === id);
+      if (idx === -1) return;
+      const product = state.products.find((p) => p.id === id);
+      const nextQty = state.cart[idx].qty + delta;
+
+      if (nextQty <= 0) {
+        state.cart.splice(idx, 1);
+      } else if (product && nextQty > product.stock) {
+        showToast(`Stok sınırı: ${product.stock} adet.`);
+        return;
+      } else {
+        state.cart[idx].qty = nextQty;
+      }
+
+      renderCart();
+      renderAdminStats();
+    }
+
+    function renderCart() {
+      const totalCount = state.cart.reduce((sum, i) => sum + i.qty, 0);
+      const subtotal = state.cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+
+      document.getElementById("cart-badge-count").textContent = totalCount;
+      document.getElementById("cart-subtotal-text").textContent = formatTL(subtotal);
+
+      const container = document.getElementById("cart-items-container");
+      if (state.cart.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-12 space-y-1">
+            <p class="text-sm font-bold text-slate-700">Sepetiniz boş</p>
+            <p class="text-xs text-slate-500">Katalogdan ürün ekleyip sipariş oluşturabilirsiniz.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = state.cart
+        .map(
+          (item) => `
+          <div class="flex items-center justify-between gap-3 bg-slate-50 border border-slate-200/80 rounded-2xl p-3.5">
+            <div class="min-w-0">
+              <div class="text-sm font-bold text-slate-900 truncate">${item.name}</div>
+              <div class="text-xs text-slate-500">${formatTL(item.price)} / adet</div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" onclick="updateCartQty(${item.id}, -1)" class="w-7 h-7 rounded-lg bg-white border border-slate-200 font-bold text-slate-700 hover:bg-slate-100 cursor-pointer">-</button>
+              <span class="w-6 text-center text-xs font-extrabold">${item.qty}</span>
+              <button type="button" onclick="updateCartQty(${item.id}, 1)" class="w-7 h-7 rounded-lg bg-white border border-slate-200 font-bold text-slate-700 hover:bg-slate-100 cursor-pointer">+</button>
+            </div>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    function openCart() {
+      document.getElementById("cart-backdrop").classList.remove("hidden");
+      document.getElementById("cart-drawer").classList.remove("hidden");
+    }
+
+    function closeCart() {
+      document.getElementById("cart-backdrop").classList.add("hidden");
+      document.getElementById("cart-drawer").classList.add("hidden");
+    }
+
+    function openInbox() {
+      renderInboxDrawer();
+      document.getElementById("inbox-backdrop").classList.remove("hidden");
+      document.getElementById("inbox-drawer").classList.remove("hidden");
+    }
+
+    function closeInbox() {
+      document.getElementById("inbox-backdrop").classList.add("hidden");
+      document.getElementById("inbox-drawer").classList.add("hidden");
+    }
+
+    function buildEmailTemplateParams(order) {
+      const itemsSummary = order.items
+        .map((i) => `${i.name} x${i.qty} (${formatTL(i.price * i.qty)})`)
+        .join(", ");
+
+      return {
+        order_number: order.orderNumber,
+        customer_name: order.customerName,
+        customer_email: order.customerEmail,
+        delivery_address: order.address,
+        items_summary: itemsSummary,
+        total_amount: formatTL(order.total)
+      };
+    }
+
+    function updateEmailJsPayloadPreview(customOrder) {
+      const sampleOrder = customOrder || state.orders[0] || {
+        orderNumber: "KS-2026-1001",
+        customerName: "Kıvanç Kaya",
+        customerEmail: "musteri@ornek.com",
+        address: "Cumhuriyet Mah. Sahil Cad. No: 8, İstanbul",
+        items: [{ name: "Kıvanç İç Saha Profesyonel Forma", price: 1350, qty: 1 }],
+        total: 1350
+      };
+
+      const payload = {
+        service_id: document.getElementById("ejs-service-id")?.value.trim() || state.settings.emailjsServiceId || "service_xxxxxxx",
+        template_id: document.getElementById("ejs-template-id")?.value.trim() || state.settings.emailjsTemplateId || "template_xxxxxxx",
+        template_params: buildEmailTemplateParams(sampleOrder)
+      };
+
+      const pre = document.getElementById("ejs-payload-preview");
+      if (pre) {
+        pre.textContent = JSON.stringify(payload, null, 2);
+      }
+    }
+
+    function appendSystemNotification({ role, recipient, subject, summary, status = "Simüle Kayıt", templateParams = null }) {
+      const log = {
+        id: `log-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
+        role,
+        recipient,
+        subject,
+        orderNumber: templateParams?.order_number || "SİSTEM",
+        totalFormatted: templateParams?.total_amount || "-",
+        itemsSummary: summary,
+        createdAt: new Date().toLocaleString("tr-TR"),
+        status,
+        unread: true,
+        templateParams
+      };
+
+      state.emailLogs.unshift(log);
+      saveLocalState();
+      renderAdminStats();
+      renderAdminOrdersAndLogs();
+      renderInboxDrawer();
+      return log;
+    }
+
+    function recordOrderAndNotifications({ customerName, customerEmail, address, items, total }, deliveryMode = "Simülasyon") {
+      const orderNumber = `KS-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
+      const createdAt = new Date().toLocaleString("tr-TR");
+      const order = {
+        orderNumber,
+        createdAt,
+        customerName,
+        customerEmail,
+        address,
+        items,
+        total,
+        deliveryMode
+      };
+
+      state.orders.unshift(order);
+      const templateParams = buildEmailTemplateParams(order);
+
+      appendSystemNotification({
+        role: "Mağaza Yeni Sipariş Bildirimi",
+        recipient: "siparis@kivancstore.com",
+        subject: `Yeni Sipariş: ${orderNumber} — ${customerName}`,
+        summary: templateParams.items_summary,
+        status: deliveryMode,
+        templateParams
+      });
+
+      appendSystemNotification({
+        role: "Müşteri Sipariş Onay E-postası",
+        recipient: customerEmail,
+        subject: `${state.settings.storeTitle} — Sipariş Onayı (${orderNumber})`,
+        summary: templateParams.items_summary,
+        status: deliveryMode,
+        templateParams
+      });
+
+      updateEmailJsPayloadPreview(order);
+      return order;
+    }
+
+    function renderAdminStats() {
+      const totalProducts = state.products.length;
+      const totalMedia = state.media.length;
+      const totalOrders = state.orders.length;
+      const totalRevenue = state.orders.reduce((sum, o) => sum + (Number(o.total) || 0), 0);
+      const totalLogs = state.emailLogs.length;
+      const unreadLogs = state.emailLogs.filter((l) => l.unread !== false).length;
+      const cartCount = state.cart.reduce((sum, i) => sum + i.qty, 0);
+
+      document.getElementById("stat-total-products").textContent = totalProducts;
+      document.getElementById("stat-total-media").textContent = totalMedia;
+      document.getElementById("stat-total-orders").textContent = totalOrders;
+      document.getElementById("stat-total-revenue").textContent = formatTL(totalRevenue);
+      document.getElementById("stat-email-logs").textContent = totalLogs;
+      document.getElementById("stat-cart-items").textContent = cartCount;
+      document.getElementById("admin-list-count").textContent = totalProducts;
+      document.getElementById("admin-orders-count").textContent = totalOrders;
+      document.getElementById("admin-logs-count").textContent = totalLogs;
+      document.getElementById("inbox-unread-badge").textContent = unreadLogs;
+    }
+
+    function renderAdminProductsTable() {
+      const tbody = document.getElementById("admin-products-tbody");
+      tbody.innerHTML = state.products
+        .map(
+          (p) => `
+          <tr>
+            <td class="py-2.5 pr-3 font-semibold text-slate-900">${p.name}</td>
+            <td class="py-2.5 px-2 text-slate-600">${p.category}</td>
+            <td class="py-2.5 px-2 font-bold text-slate-800">${formatTL(p.price)}</td>
+            <td class="py-2.5 px-2 text-slate-600">${p.stock}</td>
+            <td class="py-2.5 pl-2 text-right whitespace-nowrap space-x-1.5">
+              <button type="button" onclick="startEditProduct(${p.id})" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-xs cursor-pointer">
+                Düzenle
+              </button>
+              <button type="button" onclick="deleteProduct(${p.id})" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-semibold text-xs cursor-pointer">
+                Sil
+              </button>
+            </td>
+          </tr>
+        `
+        )
+        .join("");
+    }
+
+    function renderAdminOrdersAndLogs() {
+      const ordersEl = document.getElementById("admin-orders-list");
+      const logsEl = document.getElementById("admin-email-logs-list");
+      if (!ordersEl || !logsEl) return;
+
+      if (state.orders.length === 0) {
+        ordersEl.innerHTML = `<p class="text-slate-500">Henüz sipariş oluşturulmadı.</p>`;
+      } else {
+        ordersEl.innerHTML = `
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-200 text-slate-500">
+                <th class="py-2 pr-3">Sipariş No</th>
+                <th class="py-2 px-2">Müşteri</th>
+                <th class="py-2 px-2">Tutar</th>
+                <th class="py-2 px-2">Durum</th>
+                <th class="py-2 pl-2 text-right">Tarih</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              ${state.orders
+                .slice(0, 10)
+                .map(
+                  (o) => `
+                  <tr>
+                    <td class="py-2.5 pr-3 font-mono font-bold text-slate-900">${o.orderNumber}</td>
+                    <td class="py-2.5 px-2 text-slate-700">${o.customerName}</td>
+                    <td class="py-2.5 px-2 font-bold accent-text">${formatTL(o.total)}</td>
+                    <td class="py-2.5 px-2"><span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-semibold">${o.deliveryMode}</span></td>
+                    <td class="py-2.5 pl-2 text-right text-slate-400">${o.createdAt}</td>
+                  </tr>
+                `
+                )
+                .join("")}
+            </tbody>
+          </table>
+        `;
+      }
+
+      if (state.emailLogs.length === 0) {
+        logsEl.innerHTML = `<p class="text-slate-500">Henüz e-posta bildirimi kaydedilmedi.</p>`;
+      } else {
+        logsEl.innerHTML = state.emailLogs
+          .slice(0, 12)
+          .map(
+            (l) => `
+            <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-1">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-bold text-slate-900">${l.role}</span>
+                <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700">${l.status}</span>
+              </div>
+              <div class="text-slate-700 font-medium truncate">${l.subject}</div>
+              <div class="text-slate-500">Alıcı: <code class="font-mono">${l.recipient}</code> • ${l.createdAt}</div>
+            </div>
+          `
+          )
+          .join("");
+      }
+    }
+
+    function renderInboxDrawer() {
+      const body = document.getElementById("inbox-drawer-body");
+      if (!body) return;
+
+      if (state.emailLogs.length === 0) {
+        body.innerHTML = `
+          <div class="text-center py-12 space-y-1">
+            <p class="font-bold text-slate-700">Gelen kutusu boş</p>
+            <p class="text-slate-500">Sipariş verdiğinizde veya kurtarma isteği oluşturduğunuzda bildirimler burada listelenir.</p>
+          </div>
+        `;
+        return;
+      }
+
+      body.innerHTML = state.emailLogs
+        .map(
+          (l) => `
+          <div class="p-4 rounded-2xl border ${
+            l.unread !== false ? "bg-emerald-50/40 border-emerald-200" : "bg-slate-50 border-slate-200"
+          } space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-extrabold text-slate-900">${l.role}</span>
+              <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-200/80 text-slate-700">${l.status}</span>
+            </div>
+            <div class="text-slate-800 font-semibold">${l.subject}</div>
+            <div class="text-slate-600">Alıcı: <code class="font-mono">${l.recipient}</code> • <span class="text-slate-400">${l.createdAt}</span></div>
+            <div class="text-slate-600">${l.itemsSummary}</div>
+            ${
+              l.templateParams
+                ? `<pre class="bg-slate-900 text-emerald-300 p-2.5 rounded-xl overflow-x-auto font-mono text-[11px]">${JSON.stringify(l.templateParams, null, 2)}</pre>`
+                : ""
+            }
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    function startEditProduct(id) {
+      const p = state.products.find((item) => item.id === id);
+      if (!p) return;
+
+      document.getElementById("edit-product-id").value = p.id;
+      document.getElementById("prod-name").value = p.name;
+      document.getElementById("prod-category").value = p.category;
+      document.getElementById("prod-price").value = p.price;
+      document.getElementById("prod-stock").value = p.stock;
+      document.getElementById("prod-badge").value = p.badge || "";
+      document.getElementById("prod-img").value = p.img || "";
+      document.getElementById("prod-img-preview").src = p.img || "https://placehold.co/300x200/0f172a/ffffff?text=Onizleme";
+      document.getElementById("prod-desc").value = p.desc || "";
+
+      document.getElementById("product-form-title").textContent = `Ürünü Düzenle (#${p.id})`;
+      document.getElementById("submit-product-btn").textContent = "Değişiklikleri Kaydet";
+      document.getElementById("cancel-edit-product-btn").classList.remove("hidden");
+    }
+
+    function resetProductForm() {
+      document.getElementById("product-crud-form").reset();
+      document.getElementById("edit-product-id").value = "";
+      uploadedProductImageDataUrl = "";
+      document.getElementById("prod-img-preview").src = "https://placehold.co/300x200/0f172a/ffffff?text=Onizleme";
+      document.getElementById("product-form-title").textContent = "Yeni Ürün Ekle";
+      document.getElementById("submit-product-btn").textContent = "Ürünü Kaydet";
+      document.getElementById("cancel-edit-product-btn").classList.add("hidden");
+    }
+
+    function deleteProduct(id) {
+      state.products = state.products.filter((p) => p.id !== id);
+      state.cart = state.cart.filter((item) => item.id !== id);
+      state.wishlist = state.wishlist.filter((wid) => wid !== id);
+      saveLocalState();
+      updateWishlistBadges();
+      renderAdminProductsTable();
+      renderAdminStats();
+      renderHeroHighlight();
+      renderProducts();
+      renderCart();
+      showToast("Ürün silindi.");
+    }
+
+    // Adres Çubuğu Rota Formu
+    document.getElementById("sim-address-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      navigate(document.getElementById("sim-url-input").value);
+    });
+
+    // Navigasyon Butonları
+    document.querySelectorAll("[data-route]").forEach((el) => {
+      el.addEventListener("click", (e) => {
+        e.preventDefault();
+        navigate(el.dataset.route);
+      });
+    });
+
+    document.getElementById("sim-back-btn").addEventListener("click", () => {
+      navigate(state.previousRoute || "/");
+    });
+
+    document.querySelectorAll(".admin-tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        setAdminTab(btn.dataset.adminTab);
+      });
+    });
+
+    window.addEventListener("hashchange", () => {
+      const h = window.location.hash.replace(/^#/, "") || "/";
+      if (h !== state.route) {
+        if (h === "/admin/panel.html" && !state.isAdminAuthenticated) {
+          state.route = "/admin/giris";
+        } else {
+          state.route = h;
+        }
+        renderRouteView();
+      }
+    });
+
+    // Favori Filtresi
+    document.getElementById("toggle-wishlist-filter-btn").addEventListener("click", () => {
+      state.onlyFavorites = !state.onlyFavorites;
+      updateWishlistBadges();
+      renderProducts();
+    });
+
+    // Fotoğraf Dosyası Yükleme (FileReader Base64)
+    document.getElementById("prod-img-file").addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        uploadedProductImageDataUrl = reader.result;
+        document.getElementById("prod-img-preview").src = uploadedProductImageDataUrl;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById("prod-img").addEventListener("input", (e) => {
+      if (!uploadedProductImageDataUrl && e.target.value.trim()) {
+        document.getElementById("prod-img-preview").src = e.target.value.trim();
+      }
+    });
+
+    document.getElementById("media-thumb-file").addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        uploadedMediaThumbDataUrl = reader.result;
+        document.getElementById("media-thumb-preview").src = uploadedMediaThumbDataUrl;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById("media-thumb-url").addEventListener("input", (e) => {
+      if (!uploadedMediaThumbDataUrl && e.target.value.trim()) {
+        document.getElementById("media-thumb-preview").src = e.target.value.trim();
+      }
+    });
+
+    // Medya Player Modal Kapatma
+    document.getElementById("close-mp-btn").addEventListener("click", closeMediaPlayer);
+    document.getElementById("media-player-modal").addEventListener("click", (e) => {
+      if (e.target.id === "media-player-modal") closeMediaPlayer();
+    });
+
+    // Film / Video Ekleme
+    document.getElementById("media-crud-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const title = document.getElementById("media-title").value.trim();
+      const category = document.getElementById("media-category").value;
+      const videoUrl = document.getElementById("media-video-url").value.trim();
+      const thumb =
+        uploadedMediaThumbDataUrl ||
+        document.getElementById("media-thumb-url").value.trim() ||
+        "https://placehold.co/600x400/0f172a/ffffff?text=Film+%2F+Video";
+      const desc = document.getElementById("media-desc").value.trim();
+
+      if (!title || !videoUrl) {
+        showToast("Başlık ve video bağlantısı zorunludur.");
+        return;
+      }
+
+      const nextId = state.media.length ? Math.max(...state.media.map((m) => m.id)) + 1 : 1;
+      state.media.unshift({ id: nextId, title, category, videoUrl, thumb, desc });
+      saveLocalState();
+
+      document.getElementById("media-crud-form").reset();
+      uploadedMediaThumbDataUrl = "";
+      document.getElementById("media-thumb-preview").src = "https://placehold.co/300x200/0f172a/ffffff?text=Kapak";
+      renderAdminMediaList();
+      renderMediaGrid();
+      renderAdminStats();
+      showToast("Yeni film/video yayınlandı!");
+    });
+
+    document.getElementById("product-search-input").addEventListener("input", (e) => {
+      state.searchQuery = e.target.value;
+      renderProducts();
+    });
+
+    document.getElementById("product-sort-select").addEventListener("change", (e) => {
+      state.sortBy = e.target.value;
+      renderProducts();
+    });
+
+    document.getElementById("close-qv-btn").addEventListener("click", closeQuickView);
+    document.getElementById("quick-view-modal").addEventListener("click", (e) => {
+      if (e.target.id === "quick-view-modal") closeQuickView();
+    });
+    document.getElementById("qv-add-cart-btn").addEventListener("click", () => {
+      if (activeQuickViewId !== null) {
+        addToCart(activeQuickViewId);
+        closeQuickView();
+      }
+    });
+
+    document.getElementById("open-cart-btn").addEventListener("click", openCart);
+    document.getElementById("close-cart-btn").addEventListener("click", closeCart);
+    document.getElementById("cart-backdrop").addEventListener("click", closeCart);
+    document.getElementById("clear-cart-btn").addEventListener("click", () => {
+      state.cart = [];
+      renderCart();
+      renderAdminStats();
+      showToast("Sepet temizlendi.");
+    });
+
+    document.getElementById("checkout-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (state.cart.length === 0) {
+        showToast("Sepetiniz boş. Önce ürün ekleyin.");
+        return;
+      }
+
+      const customerName = document.getElementById("checkout-fullname").value.trim();
+      const customerEmail = document.getElementById("checkout-email").value.trim();
+      const address = document.getElementById("checkout-address").value.trim();
+
+      if (!customerName || !customerEmail || !address) {
+        showToast("Lütfen ad soyad, e-posta ve teslimat adresi alanlarını doldurun.");
+        return;
+      }
+
+      const itemsCopy = state.cart.map((i) => ({ ...i }));
+      const total = itemsCopy.reduce((sum, i) => sum + i.price * i.qty, 0);
+
+      itemsCopy.forEach((bought) => {
+        const prod = state.products.find((p) => p.id === bought.id);
+        if (prod) {
+          prod.stock = Math.max(0, prod.stock - bought.qty);
+        }
+      });
+
+      let deliveryMode = "Simüle E-posta Kaydedildi";
+      const pubKey = (state.settings.emailjsPublicKey || "").trim();
+      const srvId = (state.settings.emailjsServiceId || "").trim();
+      const tplId = (state.settings.emailjsTemplateId || "").trim();
+
+      const previewOrderObj = {
+        orderNumber: `KS-${new Date().getFullYear()}-ONAY`,
+        customerName,
+        customerEmail,
+        address,
+        items: itemsCopy,
+        total
+      };
+
+      if (pubKey && srvId && tplId && window.emailjs) {
+        try {
+          window.emailjs.init({ publicKey: pubKey });
+          await window.emailjs.send(srvId, tplId, buildEmailTemplateParams(previewOrderObj));
+          deliveryMode = "EmailJS SDK ile Gönderildi";
+        } catch {
+          deliveryMode = "Simülasyon (EmailJS Yanıt Vermedi)";
+        }
+      }
+
+      const createdOrder = recordOrderAndNotifications(
+        { customerName, customerEmail, address, items: itemsCopy, total },
+        deliveryMode
+      );
+
+      state.cart = [];
+      document.getElementById("checkout-form").reset();
+      renderCart();
+      renderProducts();
+      renderAdminProductsTable();
+      closeCart();
+
+      document.getElementById("order-confirmation-details").innerHTML = `
+        <div><strong>Sipariş No:</strong> <code class="font-mono">${createdOrder.orderNumber}</code></div>
+        <div><strong>Müşteri:</strong> ${createdOrder.customerName} (${createdOrder.customerEmail})</div>
+        <div><strong>Teslimat Adresi:</strong> ${createdOrder.address}</div>
+        <div><strong>Ürünler:</strong> ${itemsCopy.map((i) => `${i.name} x${i.qty}`).join(", ")}</div>
+        <div><strong>Toplam Tutar:</strong> <strong>${formatTL(total)}</strong></div>
+        <div><strong>Bildirim Durumu:</strong> ${deliveryMode}</div>
+      `;
+      document.getElementById("order-confirmation-modal").classList.remove("hidden");
+      showToast(`Sipariş ${createdOrder.orderNumber} oluşturuldu.`);
+    });
+
+    // Bildirim Gelen Kutusu Çekmecesi
+    document.getElementById("open-inbox-btn").addEventListener("click", openInbox);
+    document.getElementById("close-inbox-btn").addEventListener("click", closeInbox);
+    document.getElementById("inbox-backdrop").addEventListener("click", closeInbox);
+
+    document.getElementById("mark-all-read-btn").addEventListener("click", () => {
+      state.emailLogs = state.emailLogs.map((l) => ({ ...l, unread: false }));
+      saveLocalState();
+      renderAdminStats();
+      renderInboxDrawer();
+      showToast("Tüm bildirimler okundu işaretlendi.");
+    });
+
+    document.getElementById("close-order-confirm-btn").addEventListener("click", () => {
+      document.getElementById("order-confirmation-modal").classList.add("hidden");
+    });
+    document.getElementById("ok-order-confirm-btn").addEventListener("click", () => {
+      document.getElementById("order-confirmation-modal").classList.add("hidden");
+    });
+    document.getElementById("view-notifs-from-confirm-btn").addEventListener("click", () => {
+      document.getElementById("order-confirmation-modal").classList.add("hidden");
+      openInbox();
+    });
+
+    // Admin Giriş (Şifre ekranda gösterilmez)
+    document.getElementById("admin-login-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const pass = document.getElementById("login-password").value;
+
+      if (pass === DEMO_ADMIN_PASSWORD) {
+        state.isAdminAuthenticated = true;
+        document.getElementById("login-password").value = "";
+        document.getElementById("login-error-msg").classList.add("hidden");
+        applySiteSettings();
+        showToast("Yönetici girişi başarılı.");
+        navigate("/admin/panel.html");
+      } else {
+        document.getElementById("login-error-msg").classList.remove("hidden");
+      }
+    });
+
+    // Şifremi Unuttum / Kurtarma İsteği
+    document.getElementById("forgot-password-btn").addEventListener("click", () => {
+      appendSystemNotification({
+        role: "Yönetici Şifre Kurtarma İsteği",
+        recipient: "admin@kivancstore.com",
+        subject: "Kıvanç Store — Yönetici Şifre Kurtarma Talebi",
+        summary: "Giriş ekranından şifre kurtarma talebi oluşturuldu (simülasyon kaydı)."
+      });
+
+      const statusEl = document.getElementById("recovery-status-msg");
+      statusEl.textContent = "Kurtarma talebi kaydedildi. Bildirim Gelen Kutusuna (✉️) simüle kayıt eklendi.";
+      statusEl.classList.remove("hidden");
+      showToast("Şifre kurtarma isteği bildirim kutusuna eklendi.");
+    });
+
+    document.getElementById("admin-logout-btn").addEventListener("click", () => {
+      state.isAdminAuthenticated = false;
+      applySiteSettings();
+      showToast("Admin oturumu kapatıldı.");
+      navigate("/");
+    });
+
+    // EmailJS Bağlantı Testi ve Kayıt
+    ["ejs-public-key", "ejs-service-id", "ejs-template-id"].forEach((id) => {
+      document.getElementById(id)?.addEventListener("input", () => {
+        state.settings.emailjsPublicKey = document.getElementById("ejs-public-key").value.trim();
+        state.settings.emailjsServiceId = document.getElementById("ejs-service-id").value.trim();
+        state.settings.emailjsTemplateId = document.getElementById("ejs-template-id").value.trim();
+        updateEmailJsPayloadPreview();
+      });
+    });
+
+    document.getElementById("ejs-save-btn").addEventListener("click", () => {
+      state.settings.emailjsPublicKey = document.getElementById("ejs-public-key").value.trim();
+      state.settings.emailjsServiceId = document.getElementById("ejs-service-id").value.trim();
+      state.settings.emailjsTemplateId = document.getElementById("ejs-template-id").value.trim();
+      saveLocalState();
+      updateEmailJsPayloadPreview();
+      document.getElementById("ejs-test-status").textContent = "✓ EmailJS anahtarları kaydedildi.";
+      showToast("EmailJS ayarları kaydedildi.");
+    });
+
+    document.getElementById("ejs-preview-payload-btn").addEventListener("click", () => {
+      updateEmailJsPayloadPreview();
+      document.getElementById("ejs-test-status").textContent = "Payload önizlemesi güncellendi.";
+    });
+
+    document.getElementById("ejs-send-test-btn").addEventListener("click", async () => {
+      const pubKey = document.getElementById("ejs-public-key").value.trim();
+      const srvId = document.getElementById("ejs-service-id").value.trim();
+      const tplId = document.getElementById("ejs-template-id").value.trim();
+      const statusEl = document.getElementById("ejs-test-status");
+
+      state.settings.emailjsPublicKey = pubKey;
+      state.settings.emailjsServiceId = srvId;
+      state.settings.emailjsTemplateId = tplId;
+      saveLocalState();
+      updateEmailJsPayloadPreview();
+
+      const sampleOrder = {
+        orderNumber: `KS-TEST-${Math.floor(100 + Math.random() * 900)}`,
+        customerName: "Test Müşteri",
+        customerEmail: "test@ornek.com",
+        address: "Test Mah. Spor Cad. No: 1, İstanbul",
+        items: [{ name: "Kıvanç İç Saha Profesyonel Forma", price: 1350, qty: 1 }],
+        total: 1350
+      };
+
+      if (!pubKey || !srvId || !tplId) {
+        statusEl.textContent = "Anahtar girilmedi; simüle test kaydı oluşturuldu.";
+        recordOrderAndNotifications(sampleOrder, "Simülasyon (Anahtar Eksik)");
+        showToast("Simüle test e-postası kaydedildi.");
+        return;
+      }
+
+      if (!window.emailjs) {
+        statusEl.textContent = "EmailJS SDK yüklenemedi; simülasyon kaydı oluşturuldu.";
+        recordOrderAndNotifications(sampleOrder, "Simülasyon (SDK Yok)");
+        return;
+      }
+
+      statusEl.textContent = "EmailJS ile test gönderiliyor...";
+      try {
+        window.emailjs.init({ publicKey: pubKey });
+        await window.emailjs.send(srvId, tplId, buildEmailTemplateParams(sampleOrder));
+        statusEl.textContent = "✓ EmailJS test gönderimi başarılı!";
+        recordOrderAndNotifications(sampleOrder, "EmailJS SDK Test");
+        showToast("EmailJS test e-postası gönderildi.");
+      } catch {
+        statusEl.textContent = "✗ EmailJS gönderimi başarısız (ID/Key/Şablon kontrol edin); simülasyon kaydedildi.";
+        recordOrderAndNotifications(sampleOrder, "Simülasyon (SDK Hata)");
+        showToast("EmailJS bağlantısı doğrulanamadı; simülasyon eklendi.");
+      }
+    });
+
+    // Admin Mağaza Ayarları Formu
+    document.getElementById("site-settings-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const [accentHex, accentHoverHex] = document.getElementById("cfg-accent-color").value.split("|");
+      const gridCols = Number(document.getElementById("cfg-grid-cols").value) || 4;
+      const hideAdminOnMobile = document.getElementById("cfg-hide-mobile-admin").checked;
+
+      state.settings = {
+        ...state.settings,
+        storeTitle: document.getElementById("cfg-store-title").value.trim() || DEFAULT_SETTINGS.storeTitle,
+        heroHeading: document.getElementById("cfg-hero-heading").value.trim() || DEFAULT_SETTINGS.heroHeading,
+        announcement: document.getElementById("cfg-announcement").value.trim() || DEFAULT_SETTINGS.announcement,
+        accentHex,
+        accentHoverHex,
+        gridCols,
+        hideAdminOnMobile
+      };
+
+      saveLocalState();
+      applySiteSettings();
+      syncAllSettingsForms();
+      renderProducts();
+      showToast("Mağaza ayarları kaydedildi.");
+    });
+
+    // Canlı /ayarlar Sayfası Formu
+    document.getElementById("quick-store-settings-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const [accentHex, accentHoverHex] = document.getElementById("quick-cfg-accent").value.split("|");
+      const gridCols = Number(document.getElementById("quick-cfg-cols").value) || 4;
+      const hideAdminOnMobile = document.getElementById("quick-cfg-hide-mobile-admin").checked;
+
+      state.settings = {
+        ...state.settings,
+        storeTitle: document.getElementById("quick-cfg-title").value.trim() || DEFAULT_SETTINGS.storeTitle,
+        announcement: document.getElementById("quick-cfg-announcement").value.trim() || DEFAULT_SETTINGS.announcement,
+        accentHex,
+        accentHoverHex,
+        gridCols,
+        hideAdminOnMobile
+      };
+
+      saveLocalState();
+      applySiteSettings();
+      syncAllSettingsForms();
+      renderProducts();
+      showToast("Vitrin ayarları uygulandı.");
+    });
+
+    function handleResetSettings() {
+      state.settings = { ...DEFAULT_SETTINGS };
+      saveLocalState();
+      syncAllSettingsForms();
+      applySiteSettings();
+      renderProducts();
+      showToast("Ayarlar varsayılana sıfırlandı.");
+    }
+
+    document.getElementById("reset-settings-btn").addEventListener("click", handleResetSettings);
+    document.getElementById("quick-reset-settings-btn").addEventListener("click", handleResetSettings);
+
+    // Ürün CRUD
+    document.getElementById("product-crud-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const editId = Number(document.getElementById("edit-product-id").value);
+      const name = document.getElementById("prod-name").value.trim();
+      const category = document.getElementById("prod-category").value;
+      const price = Number(document.getElementById("prod-price").value);
+      const stock = Number(document.getElementById("prod-stock").value);
+      const badge = document.getElementById("prod-badge").value.trim();
+      const img =
+        uploadedProductImageDataUrl ||
+        document.getElementById("prod-img").value.trim() ||
+        "https://images.unsplash.com/photo-1511886929837-354d827aae26?auto=format&fit=crop&w=700&q=80";
+      const desc = document.getElementById("prod-desc").value.trim();
+
+      if (!name || price <= 0 || stock < 0) {
+        showToast("Geçerli ürün adı, fiyat ve stok girin.");
+        return;
+      }
+
+      if (editId) {
+        state.products = state.products.map((p) =>
+          p.id === editId ? { ...p, name, category, price, stock, badge, img, desc } : p
+        );
+        showToast("Ürün güncellendi.");
+      } else {
+        const nextId = state.products.length ? Math.max(...state.products.map((p) => p.id)) + 1 : 1;
+        state.products.unshift({ id: nextId, name, category, price, stock, badge, img, desc });
+        showToast("Yeni ürün eklendi.");
+      }
+
+      saveLocalState();
+      resetProductForm();
+      renderAdminProductsTable();
+      renderAdminStats();
+      renderHeroHighlight();
+      renderProducts();
+    });
+
+    document.getElementById("cancel-edit-product-btn").addEventListener("click", resetProductForm);
+
+    // Başlangıç Yüklemesi
+    loadLocalState();
+    applySiteSettings();
+    updateWishlistBadges();
+    renderHeroHighlight();
+    renderCategories();
+    renderProducts();
+    renderMediaGrid();
+    renderCart();
+    renderAdminStats();
+
+    const initialHash = window.location.hash.replace(/^#/, "");
+    if (initialHash) {
+      if (initialHash === "/admin/panel.html" && !state.isAdminAuthenticated) {
+        state.route = "/admin/giris";
+      } else {
+        state.route = initialHash;
+      }
+    }
+    renderRouteView();
+  </script>
+</body>
+</html>
